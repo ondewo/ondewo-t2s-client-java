@@ -14722,6 +14722,99 @@ public final class TextToSpeech extends com.google.protobuf.GeneratedFile {
      * @return The sampleRate.
      */
     float getSampleRate();
+
+    /**
+     * <pre>
+     * Optional. Unicode code point offset into StreamingSynthesizeRequest.text (the text exactly as received,
+     * markup included) where the text this response's audio speaks starts. Unset when the server could not
+     * align it. Code points, not UTF-16 code units: a JavaScript client must convert.
+     * </pre>
+     *
+     * <code>optional int32 text_start_char = 9;</code>
+     * @return Whether the textStartChar field is set.
+     */
+    boolean hasTextStartChar();
+    /**
+     * <pre>
+     * Optional. Unicode code point offset into StreamingSynthesizeRequest.text (the text exactly as received,
+     * markup included) where the text this response's audio speaks starts. Unset when the server could not
+     * align it. Code points, not UTF-16 code units: a JavaScript client must convert.
+     * </pre>
+     *
+     * <code>optional int32 text_start_char = 9;</code>
+     * @return The textStartChar.
+     */
+    int getTextStartChar();
+
+    /**
+     * <pre>
+     * Optional. Exclusive end offset of the spoken text, same unit and same text as text_start_char.
+     * Set if and only if text_start_char is set.
+     * </pre>
+     *
+     * <code>optional int32 text_end_char = 10;</code>
+     * @return Whether the textEndChar field is set.
+     */
+    boolean hasTextEndChar();
+    /**
+     * <pre>
+     * Optional. Exclusive end offset of the spoken text, same unit and same text as text_start_char.
+     * Set if and only if text_start_char is set.
+     * </pre>
+     *
+     * <code>optional int32 text_end_char = 10;</code>
+     * @return The textEndChar.
+     */
+    int getTextEndChar();
+
+    /**
+     * <pre>
+     * Optional. Timing of every word spoken in this response's audio, in playback order. Empty when the voice
+     * reports no durations (cloud voices, a model exported without durations, a cache hit).
+     * </pre>
+     *
+     * <code>repeated .ondewo.t2s.WordTiming word_timings = 11;</code>
+     */
+    java.util.List<ondewo.t2s.TextToSpeech.WordTiming> 
+        getWordTimingsList();
+    /**
+     * <pre>
+     * Optional. Timing of every word spoken in this response's audio, in playback order. Empty when the voice
+     * reports no durations (cloud voices, a model exported without durations, a cache hit).
+     * </pre>
+     *
+     * <code>repeated .ondewo.t2s.WordTiming word_timings = 11;</code>
+     */
+    ondewo.t2s.TextToSpeech.WordTiming getWordTimings(int index);
+    /**
+     * <pre>
+     * Optional. Timing of every word spoken in this response's audio, in playback order. Empty when the voice
+     * reports no durations (cloud voices, a model exported without durations, a cache hit).
+     * </pre>
+     *
+     * <code>repeated .ondewo.t2s.WordTiming word_timings = 11;</code>
+     */
+    int getWordTimingsCount();
+    /**
+     * <pre>
+     * Optional. Timing of every word spoken in this response's audio, in playback order. Empty when the voice
+     * reports no durations (cloud voices, a model exported without durations, a cache hit).
+     * </pre>
+     *
+     * <code>repeated .ondewo.t2s.WordTiming word_timings = 11;</code>
+     */
+    java.util.List<? extends ondewo.t2s.TextToSpeech.WordTimingOrBuilder> 
+        getWordTimingsOrBuilderList();
+    /**
+     * <pre>
+     * Optional. Timing of every word spoken in this response's audio, in playback order. Empty when the voice
+     * reports no durations (cloud voices, a model exported without durations, a cache hit).
+     * </pre>
+     *
+     * <code>repeated .ondewo.t2s.WordTiming word_timings = 11;</code>
+     */
+    ondewo.t2s.TextToSpeech.WordTimingOrBuilder getWordTimingsOrBuilder(
+        int index);
   }
   /**
    * <pre>
@@ -14755,6 +14848,7 @@ public final class TextToSpeech extends com.google.protobuf.GeneratedFile {
       audio_ = com.google.protobuf.ByteString.EMPTY;
       text_ = "";
       normalizedText_ = "";
+      wordTimings_ = java.util.Collections.emptyList();
     }
 
     public static final com.google.protobuf.Descriptors.Descriptor
@@ -15015,6 +15109,132 @@ public final class TextToSpeech extends com.google.protobuf.GeneratedFile {
       return sampleRate_;
     }
 
+    public static final int TEXT_START_CHAR_FIELD_NUMBER = 9;
+    private int textStartChar_ = 0;
+    /**
+     * <pre>
+     * Optional. Unicode code point offset into StreamingSynthesizeRequest.text (the text exactly as received,
+     * markup included) where the text this response's audio speaks starts. Unset when the server could not
+     * align it. Code points, not UTF-16 code units: a JavaScript client must convert.
+     * </pre>
+     *
+     * <code>optional int32 text_start_char = 9;</code>
+     * @return Whether the textStartChar field is set.
+     */
+    @java.lang.Override
+    public boolean hasTextStartChar() {
+      return ((bitField0_ & 0x00000002) != 0);
+    }
+    /**
+     * <pre>
+     * Optional. Unicode code point offset into StreamingSynthesizeRequest.text (the text exactly as received,
+     * markup included) where the text this response's audio speaks starts. Unset when the server could not
+     * align it. Code points, not UTF-16 code units: a JavaScript client must convert.
+     * </pre>
+     *
+     * <code>optional int32 text_start_char = 9;</code>
+     * @return The textStartChar.
+     */
+    @java.lang.Override
+    public int getTextStartChar() {
+      return textStartChar_;
+    }
+
+    public static final int TEXT_END_CHAR_FIELD_NUMBER = 10;
+    private int textEndChar_ = 0;
+    /**
+     * <pre>
+     * Optional. Exclusive end offset of the spoken text, same unit and same text as text_start_char.
+     * Set if and only if text_start_char is set.
+     * </pre>
+     *
+     * <code>optional int32 text_end_char = 10;</code>
+     * @return Whether the textEndChar field is set.
+     */
+    @java.lang.Override
+    public boolean hasTextEndChar() {
+      return ((bitField0_ & 0x00000004) != 0);
+    }
+    /**
+     * <pre>
+     * Optional. Exclusive end offset of the spoken text, same unit and same text as text_start_char.
+     * Set if and only if text_start_char is set.
+     * </pre>
+     *
+     * <code>optional int32 text_end_char = 10;</code>
+     * @return The textEndChar.
+     */
+    @java.lang.Override
+    public int getTextEndChar() {
+      return textEndChar_;
+    }
+
+    public static final int WORD_TIMINGS_FIELD_NUMBER = 11;
+    @SuppressWarnings("serial")
+    private java.util.List<ondewo.t2s.TextToSpeech.WordTiming> wordTimings_;
+    /**
+     * <pre>
+     * Optional. Timing of every word spoken in this response's audio, in playback order. Empty when the voice
+     * reports no durations (cloud voices, a model exported without durations, a cache hit).
+     * </pre>
+     *
+     * <code>repeated .ondewo.t2s.WordTiming word_timings = 11;</code>
+     */
+    @java.lang.Override
+    public java.util.List<ondewo.t2s.TextToSpeech.WordTiming> getWordTimingsList() {
+      return wordTimings_;
+    }
+    /**
+     * <pre>
+     * Optional. Timing of every word spoken in this response's audio, in playback order. Empty when the voice
+     * reports no durations (cloud voices, a model exported without durations, a cache hit).
+     * </pre>
+     *
+     * <code>repeated .ondewo.t2s.WordTiming word_timings = 11;</code>
+     */
+    @java.lang.Override
+    public java.util.List<? extends ondewo.t2s.TextToSpeech.WordTimingOrBuilder> 
+        getWordTimingsOrBuilderList() {
+      return wordTimings_;
+    }
+    /**
+     * <pre>
+     * Optional. Timing of every word spoken in this response's audio, in playback order. Empty when the voice
+     * reports no durations (cloud voices, a model exported without durations, a cache hit).
+     * </pre>
+     *
+     * <code>repeated .ondewo.t2s.WordTiming word_timings = 11;</code>
+     */
+    @java.lang.Override
+    public int getWordTimingsCount() {
+      return wordTimings_.size();
+    }
+    /**
+     * <pre>
+     * Optional. Timing of every word spoken in this response's audio, in playback order. Empty when the voice
+     * reports no durations (cloud voices, a model exported without durations, a cache hit).
+     * </pre>
+     *
+     * <code>repeated .ondewo.t2s.WordTiming word_timings = 11;</code>
+     */
+    @java.lang.Override
+    public ondewo.t2s.TextToSpeech.WordTiming getWordTimings(int index) {
+      return wordTimings_.get(index);
+    }
+    /**
+     * <pre>
+     * Optional. Timing of every word spoken in this response's audio, in playback order. Empty when the voice
+     * reports no durations (cloud voices, a model exported without durations, a cache hit).
+     * </pre>
+     *
+     * <code>repeated .ondewo.t2s.WordTiming word_timings = 11;</code>
+     */
+    @java.lang.Override
+    public ondewo.t2s.TextToSpeech.WordTimingOrBuilder getWordTimingsOrBuilder(
+        int index) {
+      return wordTimings_.get(index);
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -15053,6 +15273,15 @@ public final class TextToSpeech extends com.google.protobuf.GeneratedFile {
       if (java.lang.Float.floatToRawIntBits(sampleRate_) != 0) {
         output.writeFloat(8, sampleRate_);
       }
+      if (((bitField0_ & 0x00000002) != 0)) {
+        output.writeInt32(9, textStartChar_);
+      }
+      if (((bitField0_ & 0x00000004) != 0)) {
+        output.writeInt32(10, textEndChar_);
+      }
+      for (int i = 0; i < wordTimings_.size(); i++) {
+        output.writeMessage(11, wordTimings_.get(i));
+      }
       getUnknownFields().writeTo(output);
     }
     private int computeSerializedSize_0() {
@@ -15086,6 +15315,23 @@ public final class TextToSpeech extends com.google.protobuf.GeneratedFile {
         size += com.google.protobuf.CodedOutputStream
           .computeFloatSize(8, sampleRate_);
       }
+      if (((bitField0_ & 0x00000002) != 0)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(9, textStartChar_);
+      }
+      if (((bitField0_ & 0x00000004) != 0)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(10, textEndChar_);
+      }
+
+          {
+            final int count = wordTimings_.size();
+            for (int i = 0; i < count; i++) {
+              size += com.google.protobuf.CodedOutputStream
+                .computeMessageSizeNoTag(wordTimings_.get(i));
+            }
+            size += 1 * count;
+          }
       return size;
     }
     @java.lang.Override
@@ -15132,6 +15378,18 @@ public final class TextToSpeech extends com.google.protobuf.GeneratedFile {
       if (java.lang.Float.floatToIntBits(getSampleRate())
           != java.lang.Float.floatToIntBits(
               other.getSampleRate())) return false;
+      if (hasTextStartChar() != other.hasTextStartChar()) return false;
+      if (hasTextStartChar()) {
+        if (getTextStartChar()
+            != other.getTextStartChar()) return false;
+      }
+      if (hasTextEndChar() != other.hasTextEndChar()) return false;
+      if (hasTextEndChar()) {
+        if (getTextEndChar()
+            != other.getTextEndChar()) return false;
+      }
+      if (!getWordTimingsList()
+          .equals(other.getWordTimingsList())) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -15164,6 +15422,18 @@ public final class TextToSpeech extends com.google.protobuf.GeneratedFile {
       hash = (37 * hash) + SAMPLE_RATE_FIELD_NUMBER;
       hash = (53 * hash) + java.lang.Float.floatToIntBits(
           getSampleRate());
+      if (hasTextStartChar()) {
+        hash = (37 * hash) + TEXT_START_CHAR_FIELD_NUMBER;
+        hash = (53 * hash) + getTextStartChar();
+      }
+      if (hasTextEndChar()) {
+        hash = (37 * hash) + TEXT_END_CHAR_FIELD_NUMBER;
+        hash = (53 * hash) + getTextEndChar();
+      }
+      if (getWordTimingsCount() > 0) {
+        hash = (37 * hash) + WORD_TIMINGS_FIELD_NUMBER;
+        hash = (53 * hash) + getWordTimingsList().hashCode();
+      }
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -15301,6 +15571,7 @@ public final class TextToSpeech extends com.google.protobuf.GeneratedFile {
         if (com.google.protobuf.GeneratedMessage
                 .alwaysUseFieldBuilders) {
           internalGetConfigFieldBuilder();
+          internalGetWordTimingsFieldBuilder();
         }
       }
       @java.lang.Override
@@ -15319,6 +15590,15 @@ public final class TextToSpeech extends com.google.protobuf.GeneratedFile {
         }
         normalizedText_ = "";
         sampleRate_ = 0F;
+        textStartChar_ = 0;
+        textEndChar_ = 0;
+        if (wordTimingsBuilder_ == null) {
+          wordTimings_ = java.util.Collections.emptyList();
+        } else {
+          wordTimings_ = null;
+          wordTimingsBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000400);
         return this;
       }
 
@@ -15345,9 +15625,22 @@ public final class TextToSpeech extends com.google.protobuf.GeneratedFile {
       @java.lang.Override
       public ondewo.t2s.TextToSpeech.StreamingSynthesizeResponse buildPartial() {
         ondewo.t2s.TextToSpeech.StreamingSynthesizeResponse result = new ondewo.t2s.TextToSpeech.StreamingSynthesizeResponse(this);
+        buildPartialRepeatedFields(result);
         if (bitField0_ != 0) { buildPartial0(result); }
         onBuilt();
         return result;
+      }
+
+      private void buildPartialRepeatedFields(ondewo.t2s.TextToSpeech.StreamingSynthesizeResponse result) {
+        if (wordTimingsBuilder_ == null) {
+          if (((bitField0_ & 0x00000400) != 0)) {
+            wordTimings_ = java.util.Collections.unmodifiableList(wordTimings_);
+            bitField0_ = (bitField0_ & ~0x00000400);
+          }
+          result.wordTimings_ = wordTimings_;
+        } else {
+          result.wordTimings_ = wordTimingsBuilder_.build();
+        }
       }
 
       private void buildPartial0(ondewo.t2s.TextToSpeech.StreamingSynthesizeResponse result) {
@@ -15379,6 +15672,14 @@ public final class TextToSpeech extends com.google.protobuf.GeneratedFile {
         }
         if (((from_bitField0_ & 0x00000080) != 0)) {
           result.sampleRate_ = sampleRate_;
+        }
+        if (((from_bitField0_ & 0x00000100) != 0)) {
+          result.textStartChar_ = textStartChar_;
+          to_bitField0_ |= 0x00000002;
+        }
+        if (((from_bitField0_ & 0x00000200) != 0)) {
+          result.textEndChar_ = textEndChar_;
+          to_bitField0_ |= 0x00000004;
         }
         result.bitField0_ |= to_bitField0_;
       }
@@ -15424,6 +15725,38 @@ public final class TextToSpeech extends com.google.protobuf.GeneratedFile {
         }
         if (java.lang.Float.floatToRawIntBits(other.getSampleRate()) != 0) {
           setSampleRate(other.getSampleRate());
+        }
+        if (other.hasTextStartChar()) {
+          setTextStartChar(other.getTextStartChar());
+        }
+        if (other.hasTextEndChar()) {
+          setTextEndChar(other.getTextEndChar());
+        }
+        if (wordTimingsBuilder_ == null) {
+          if (!other.wordTimings_.isEmpty()) {
+            if (wordTimings_.isEmpty()) {
+              wordTimings_ = other.wordTimings_;
+              bitField0_ = (bitField0_ & ~0x00000400);
+            } else {
+              ensureWordTimingsIsMutable();
+              wordTimings_.addAll(other.wordTimings_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.wordTimings_.isEmpty()) {
+            if (wordTimingsBuilder_.isEmpty()) {
+              wordTimingsBuilder_.dispose();
+              wordTimingsBuilder_ = null;
+              wordTimings_ = other.wordTimings_;
+              bitField0_ = (bitField0_ & ~0x00000400);
+              wordTimingsBuilder_ = 
+                com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
+                   internalGetWordTimingsFieldBuilder() : null;
+            } else {
+              wordTimingsBuilder_.addAllMessages(other.wordTimings_);
+            }
+          }
         }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
@@ -15493,6 +15826,29 @@ public final class TextToSpeech extends com.google.protobuf.GeneratedFile {
                 bitField0_ |= 0x00000080;
                 break;
               } // case 69
+              case 72: {
+                textStartChar_ = input.readInt32();
+                bitField0_ |= 0x00000100;
+                break;
+              } // case 72
+              case 80: {
+                textEndChar_ = input.readInt32();
+                bitField0_ |= 0x00000200;
+                break;
+              } // case 80
+              case 90: {
+                ondewo.t2s.TextToSpeech.WordTiming m =
+                    input.readMessage(
+                        ondewo.t2s.TextToSpeech.WordTiming.parser(),
+                        extensionRegistry);
+                if (wordTimingsBuilder_ == null) {
+                  ensureWordTimingsIsMutable();
+                  wordTimings_.add(m);
+                } else {
+                  wordTimingsBuilder_.addMessage(m);
+                }
+                break;
+              } // case 90
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -16119,6 +16475,460 @@ public final class TextToSpeech extends com.google.protobuf.GeneratedFile {
         return this;
       }
 
+      private int textStartChar_ ;
+      /**
+       * <pre>
+       * Optional. Unicode code point offset into StreamingSynthesizeRequest.text (the text exactly as received,
+       * markup included) where the text this response's audio speaks starts. Unset when the server could not
+       * align it. Code points, not UTF-16 code units: a JavaScript client must convert.
+       * </pre>
+       *
+       * <code>optional int32 text_start_char = 9;</code>
+       * @return Whether the textStartChar field is set.
+       */
+      @java.lang.Override
+      public boolean hasTextStartChar() {
+        return ((bitField0_ & 0x00000100) != 0);
+      }
+      /**
+       * <pre>
+       * Optional. Unicode code point offset into StreamingSynthesizeRequest.text (the text exactly as received,
+       * markup included) where the text this response's audio speaks starts. Unset when the server could not
+       * align it. Code points, not UTF-16 code units: a JavaScript client must convert.
+       * </pre>
+       *
+       * <code>optional int32 text_start_char = 9;</code>
+       * @return The textStartChar.
+       */
+      @java.lang.Override
+      public int getTextStartChar() {
+        return textStartChar_;
+      }
+      /**
+       * <pre>
+       * Optional. Unicode code point offset into StreamingSynthesizeRequest.text (the text exactly as received,
+       * markup included) where the text this response's audio speaks starts. Unset when the server could not
+       * align it. Code points, not UTF-16 code units: a JavaScript client must convert.
+       * </pre>
+       *
+       * <code>optional int32 text_start_char = 9;</code>
+       * @param value The textStartChar to set.
+       * @return This builder for chaining.
+       */
+      public Builder setTextStartChar(int value) {
+
+        textStartChar_ = value;
+        bitField0_ |= 0x00000100;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Optional. Unicode code point offset into StreamingSynthesizeRequest.text (the text exactly as received,
+       * markup included) where the text this response's audio speaks starts. Unset when the server could not
+       * align it. Code points, not UTF-16 code units: a JavaScript client must convert.
+       * </pre>
+       *
+       * <code>optional int32 text_start_char = 9;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearTextStartChar() {
+        bitField0_ = (bitField0_ & ~0x00000100);
+        textStartChar_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int textEndChar_ ;
+      /**
+       * <pre>
+       * Optional. Exclusive end offset of the spoken text, same unit and same text as text_start_char.
+       * Set if and only if text_start_char is set.
+       * </pre>
+       *
+       * <code>optional int32 text_end_char = 10;</code>
+       * @return Whether the textEndChar field is set.
+       */
+      @java.lang.Override
+      public boolean hasTextEndChar() {
+        return ((bitField0_ & 0x00000200) != 0);
+      }
+      /**
+       * <pre>
+       * Optional. Exclusive end offset of the spoken text, same unit and same text as text_start_char.
+       * Set if and only if text_start_char is set.
+       * </pre>
+       *
+       * <code>optional int32 text_end_char = 10;</code>
+       * @return The textEndChar.
+       */
+      @java.lang.Override
+      public int getTextEndChar() {
+        return textEndChar_;
+      }
+      /**
+       * <pre>
+       * Optional. Exclusive end offset of the spoken text, same unit and same text as text_start_char.
+       * Set if and only if text_start_char is set.
+       * </pre>
+       *
+       * <code>optional int32 text_end_char = 10;</code>
+       * @param value The textEndChar to set.
+       * @return This builder for chaining.
+       */
+      public Builder setTextEndChar(int value) {
+
+        textEndChar_ = value;
+        bitField0_ |= 0x00000200;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Optional. Exclusive end offset of the spoken text, same unit and same text as text_start_char.
+       * Set if and only if text_start_char is set.
+       * </pre>
+       *
+       * <code>optional int32 text_end_char = 10;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearTextEndChar() {
+        bitField0_ = (bitField0_ & ~0x00000200);
+        textEndChar_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private java.util.List<ondewo.t2s.TextToSpeech.WordTiming> wordTimings_ =
+        java.util.Collections.emptyList();
+      private void ensureWordTimingsIsMutable() {
+        if (!((bitField0_ & 0x00000400) != 0)) {
+          wordTimings_ = new java.util.ArrayList<ondewo.t2s.TextToSpeech.WordTiming>(wordTimings_);
+          bitField0_ |= 0x00000400;
+         }
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilder<
+          ondewo.t2s.TextToSpeech.WordTiming, ondewo.t2s.TextToSpeech.WordTiming.Builder, ondewo.t2s.TextToSpeech.WordTimingOrBuilder> wordTimingsBuilder_;
+
+      /**
+       * <pre>
+       * Optional. Timing of every word spoken in this response's audio, in playback order. Empty when the voice
+       * reports no durations (cloud voices, a model exported without durations, a cache hit).
+       * </pre>
+       *
+       * <code>repeated .ondewo.t2s.WordTiming word_timings = 11;</code>
+       */
+      public java.util.List<ondewo.t2s.TextToSpeech.WordTiming> getWordTimingsList() {
+        if (wordTimingsBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(wordTimings_);
+        } else {
+          return wordTimingsBuilder_.getMessageList();
+        }
+      }
+      /**
+       * <pre>
+       * Optional. Timing of every word spoken in this response's audio, in playback order. Empty when the voice
+       * reports no durations (cloud voices, a model exported without durations, a cache hit).
+       * </pre>
+       *
+       * <code>repeated .ondewo.t2s.WordTiming word_timings = 11;</code>
+       */
+      public int getWordTimingsCount() {
+        if (wordTimingsBuilder_ == null) {
+          return wordTimings_.size();
+        } else {
+          return wordTimingsBuilder_.getCount();
+        }
+      }
+      /**
+       * <pre>
+       * Optional. Timing of every word spoken in this response's audio, in playback order. Empty when the voice
+       * reports no durations (cloud voices, a model exported without durations, a cache hit).
+       * </pre>
+       *
+       * <code>repeated .ondewo.t2s.WordTiming word_timings = 11;</code>
+       */
+      public ondewo.t2s.TextToSpeech.WordTiming getWordTimings(int index) {
+        if (wordTimingsBuilder_ == null) {
+          return wordTimings_.get(index);
+        } else {
+          return wordTimingsBuilder_.getMessage(index);
+        }
+      }
+      /**
+       * <pre>
+       * Optional. Timing of every word spoken in this response's audio, in playback order. Empty when the voice
+       * reports no durations (cloud voices, a model exported without durations, a cache hit).
+       * </pre>
+       *
+       * <code>repeated .ondewo.t2s.WordTiming word_timings = 11;</code>
+       */
+      public Builder setWordTimings(
+          int index, ondewo.t2s.TextToSpeech.WordTiming value) {
+        if (wordTimingsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureWordTimingsIsMutable();
+          wordTimings_.set(index, value);
+          onChanged();
+        } else {
+          wordTimingsBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * Optional. Timing of every word spoken in this response's audio, in playback order. Empty when the voice
+       * reports no durations (cloud voices, a model exported without durations, a cache hit).
+       * </pre>
+       *
+       * <code>repeated .ondewo.t2s.WordTiming word_timings = 11;</code>
+       */
+      public Builder setWordTimings(
+          int index, ondewo.t2s.TextToSpeech.WordTiming.Builder builderForValue) {
+        if (wordTimingsBuilder_ == null) {
+          ensureWordTimingsIsMutable();
+          wordTimings_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          wordTimingsBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * Optional. Timing of every word spoken in this response's audio, in playback order. Empty when the voice
+       * reports no durations (cloud voices, a model exported without durations, a cache hit).
+       * </pre>
+       *
+       * <code>repeated .ondewo.t2s.WordTiming word_timings = 11;</code>
+       */
+      public Builder addWordTimings(ondewo.t2s.TextToSpeech.WordTiming value) {
+        if (wordTimingsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureWordTimingsIsMutable();
+          wordTimings_.add(value);
+          onChanged();
+        } else {
+          wordTimingsBuilder_.addMessage(value);
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * Optional. Timing of every word spoken in this response's audio, in playback order. Empty when the voice
+       * reports no durations (cloud voices, a model exported without durations, a cache hit).
+       * </pre>
+       *
+       * <code>repeated .ondewo.t2s.WordTiming word_timings = 11;</code>
+       */
+      public Builder addWordTimings(
+          int index, ondewo.t2s.TextToSpeech.WordTiming value) {
+        if (wordTimingsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureWordTimingsIsMutable();
+          wordTimings_.add(index, value);
+          onChanged();
+        } else {
+          wordTimingsBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * Optional. Timing of every word spoken in this response's audio, in playback order. Empty when the voice
+       * reports no durations (cloud voices, a model exported without durations, a cache hit).
+       * </pre>
+       *
+       * <code>repeated .ondewo.t2s.WordTiming word_timings = 11;</code>
+       */
+      public Builder addWordTimings(
+          ondewo.t2s.TextToSpeech.WordTiming.Builder builderForValue) {
+        if (wordTimingsBuilder_ == null) {
+          ensureWordTimingsIsMutable();
+          wordTimings_.add(builderForValue.build());
+          onChanged();
+        } else {
+          wordTimingsBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * Optional. Timing of every word spoken in this response's audio, in playback order. Empty when the voice
+       * reports no durations (cloud voices, a model exported without durations, a cache hit).
+       * </pre>
+       *
+       * <code>repeated .ondewo.t2s.WordTiming word_timings = 11;</code>
+       */
+      public Builder addWordTimings(
+          int index, ondewo.t2s.TextToSpeech.WordTiming.Builder builderForValue) {
+        if (wordTimingsBuilder_ == null) {
+          ensureWordTimingsIsMutable();
+          wordTimings_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          wordTimingsBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * Optional. Timing of every word spoken in this response's audio, in playback order. Empty when the voice
+       * reports no durations (cloud voices, a model exported without durations, a cache hit).
+       * </pre>
+       *
+       * <code>repeated .ondewo.t2s.WordTiming word_timings = 11;</code>
+       */
+      public Builder addAllWordTimings(
+          java.lang.Iterable<? extends ondewo.t2s.TextToSpeech.WordTiming> values) {
+        if (wordTimingsBuilder_ == null) {
+          ensureWordTimingsIsMutable();
+          com.google.protobuf.AbstractMessageLite.Builder.addAll(
+              values, wordTimings_);
+          onChanged();
+        } else {
+          wordTimingsBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * Optional. Timing of every word spoken in this response's audio, in playback order. Empty when the voice
+       * reports no durations (cloud voices, a model exported without durations, a cache hit).
+       * </pre>
+       *
+       * <code>repeated .ondewo.t2s.WordTiming word_timings = 11;</code>
+       */
+      public Builder clearWordTimings() {
+        if (wordTimingsBuilder_ == null) {
+          wordTimings_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000400);
+          onChanged();
+        } else {
+          wordTimingsBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * Optional. Timing of every word spoken in this response's audio, in playback order. Empty when the voice
+       * reports no durations (cloud voices, a model exported without durations, a cache hit).
+       * </pre>
+       *
+       * <code>repeated .ondewo.t2s.WordTiming word_timings = 11;</code>
+       */
+      public Builder removeWordTimings(int index) {
+        if (wordTimingsBuilder_ == null) {
+          ensureWordTimingsIsMutable();
+          wordTimings_.remove(index);
+          onChanged();
+        } else {
+          wordTimingsBuilder_.remove(index);
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * Optional. Timing of every word spoken in this response's audio, in playback order. Empty when the voice
+       * reports no durations (cloud voices, a model exported without durations, a cache hit).
+       * </pre>
+       *
+       * <code>repeated .ondewo.t2s.WordTiming word_timings = 11;</code>
+       */
+      public ondewo.t2s.TextToSpeech.WordTiming.Builder getWordTimingsBuilder(
+          int index) {
+        return internalGetWordTimingsFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <pre>
+       * Optional. Timing of every word spoken in this response's audio, in playback order. Empty when the voice
+       * reports no durations (cloud voices, a model exported without durations, a cache hit).
+       * </pre>
+       *
+       * <code>repeated .ondewo.t2s.WordTiming word_timings = 11;</code>
+       */
+      public ondewo.t2s.TextToSpeech.WordTimingOrBuilder getWordTimingsOrBuilder(
+          int index) {
+        if (wordTimingsBuilder_ == null) {
+          return wordTimings_.get(index);  } else {
+          return wordTimingsBuilder_.getMessageOrBuilder(index);
+        }
+      }
+      /**
+       * <pre>
+       * Optional. Timing of every word spoken in this response's audio, in playback order. Empty when the voice
+       * reports no durations (cloud voices, a model exported without durations, a cache hit).
+       * </pre>
+       *
+       * <code>repeated .ondewo.t2s.WordTiming word_timings = 11;</code>
+       */
+      public java.util.List<? extends ondewo.t2s.TextToSpeech.WordTimingOrBuilder> 
+           getWordTimingsOrBuilderList() {
+        if (wordTimingsBuilder_ != null) {
+          return wordTimingsBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(wordTimings_);
+        }
+      }
+      /**
+       * <pre>
+       * Optional. Timing of every word spoken in this response's audio, in playback order. Empty when the voice
+       * reports no durations (cloud voices, a model exported without durations, a cache hit).
+       * </pre>
+       *
+       * <code>repeated .ondewo.t2s.WordTiming word_timings = 11;</code>
+       */
+      public ondewo.t2s.TextToSpeech.WordTiming.Builder addWordTimingsBuilder() {
+        return internalGetWordTimingsFieldBuilder().addBuilder(
+            ondewo.t2s.TextToSpeech.WordTiming.getDefaultInstance());
+      }
+      /**
+       * <pre>
+       * Optional. Timing of every word spoken in this response's audio, in playback order. Empty when the voice
+       * reports no durations (cloud voices, a model exported without durations, a cache hit).
+       * </pre>
+       *
+       * <code>repeated .ondewo.t2s.WordTiming word_timings = 11;</code>
+       */
+      public ondewo.t2s.TextToSpeech.WordTiming.Builder addWordTimingsBuilder(
+          int index) {
+        return internalGetWordTimingsFieldBuilder().addBuilder(
+            index, ondewo.t2s.TextToSpeech.WordTiming.getDefaultInstance());
+      }
+      /**
+       * <pre>
+       * Optional. Timing of every word spoken in this response's audio, in playback order. Empty when the voice
+       * reports no durations (cloud voices, a model exported without durations, a cache hit).
+       * </pre>
+       *
+       * <code>repeated .ondewo.t2s.WordTiming word_timings = 11;</code>
+       */
+      public java.util.List<ondewo.t2s.TextToSpeech.WordTiming.Builder> 
+           getWordTimingsBuilderList() {
+        return internalGetWordTimingsFieldBuilder().getBuilderList();
+      }
+      private com.google.protobuf.RepeatedFieldBuilder<
+          ondewo.t2s.TextToSpeech.WordTiming, ondewo.t2s.TextToSpeech.WordTiming.Builder, ondewo.t2s.TextToSpeech.WordTimingOrBuilder> 
+          internalGetWordTimingsFieldBuilder() {
+        if (wordTimingsBuilder_ == null) {
+          wordTimingsBuilder_ = new com.google.protobuf.RepeatedFieldBuilder<
+              ondewo.t2s.TextToSpeech.WordTiming, ondewo.t2s.TextToSpeech.WordTiming.Builder, ondewo.t2s.TextToSpeech.WordTimingOrBuilder>(
+                  wordTimings_,
+                  ((bitField0_ & 0x00000400) != 0),
+                  getParentForChildren(),
+                  isClean());
+          wordTimings_ = null;
+        }
+        return wordTimingsBuilder_;
+      }
+
       // @@protoc_insertion_point(builder_scope:ondewo.t2s.StreamingSynthesizeResponse)
     }
 
@@ -16165,6 +16975,1032 @@ public final class TextToSpeech extends com.google.protobuf.GeneratedFile {
 
     @java.lang.Override
     public ondewo.t2s.TextToSpeech.StreamingSynthesizeResponse getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface WordTimingOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:ondewo.t2s.WordTiming)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <pre>
+     * The word as spoken (its normalized form).
+     * </pre>
+     *
+     * <code>string word = 1;</code>
+     * @return The word.
+     */
+    java.lang.String getWord();
+    /**
+     * <pre>
+     * The word as spoken (its normalized form).
+     * </pre>
+     *
+     * <code>string word = 1;</code>
+     * @return The bytes for word.
+     */
+    com.google.protobuf.ByteString
+        getWordBytes();
+
+    /**
+     * <pre>
+     * Start of the word, in seconds from the start of THIS response's audio.
+     * </pre>
+     *
+     * <code>float start_time_in_s = 2;</code>
+     * @return The startTimeInS.
+     */
+    float getStartTimeInS();
+
+    /**
+     * <pre>
+     * End of the word, in seconds from the start of THIS response's audio.
+     * </pre>
+     *
+     * <code>float end_time_in_s = 3;</code>
+     * @return The endTimeInS.
+     */
+    float getEndTimeInS();
+
+    /**
+     * <pre>
+     * Optional. Unicode code point offset into StreamingSynthesizeRequest.text where the word starts. Unset when
+     * the word could not be mapped 1:1 onto the request text.
+     * </pre>
+     *
+     * <code>optional int32 text_start_char = 4;</code>
+     * @return Whether the textStartChar field is set.
+     */
+    boolean hasTextStartChar();
+    /**
+     * <pre>
+     * Optional. Unicode code point offset into StreamingSynthesizeRequest.text where the word starts. Unset when
+     * the word could not be mapped 1:1 onto the request text.
+     * </pre>
+     *
+     * <code>optional int32 text_start_char = 4;</code>
+     * @return The textStartChar.
+     */
+    int getTextStartChar();
+
+    /**
+     * <pre>
+     * Optional. Exclusive end offset of the word, same unit and text. Set if and only if text_start_char is set.
+     * </pre>
+     *
+     * <code>optional int32 text_end_char = 5;</code>
+     * @return Whether the textEndChar field is set.
+     */
+    boolean hasTextEndChar();
+    /**
+     * <pre>
+     * Optional. Exclusive end offset of the word, same unit and text. Set if and only if text_start_char is set.
+     * </pre>
+     *
+     * <code>optional int32 text_end_char = 5;</code>
+     * @return The textEndChar.
+     */
+    int getTextEndChar();
+  }
+  /**
+   * <pre>
+   * &lt;p&gt;WordTiming message is used to report when one word is spoken inside a StreamingSynthesizeResponse's
+   * audio.&lt;/p&gt;
+   * </pre>
+   *
+   * Protobuf type {@code ondewo.t2s.WordTiming}
+   */
+  public static final class WordTiming extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:ondewo.t2s.WordTiming)
+      WordTimingOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 35,
+        /* patch= */ 1,
+        /* suffix= */ "",
+        "WordTiming");
+    }
+    // Use WordTiming.newBuilder() to construct.
+    private WordTiming(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private WordTiming() {
+      word_ = "";
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return ondewo.t2s.TextToSpeech.internal_static_ondewo_t2s_WordTiming_descriptor;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Descriptors.Descriptor getDescriptorForType() {
+      return ondewo.t2s.TextToSpeech.internal_static_ondewo_t2s_WordTiming_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return ondewo.t2s.TextToSpeech.internal_static_ondewo_t2s_WordTiming_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              ondewo.t2s.TextToSpeech.WordTiming.class, ondewo.t2s.TextToSpeech.WordTiming.Builder.class);
+    }
+
+    private int bitField0_;
+    public static final int WORD_FIELD_NUMBER = 1;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object word_ = "";
+    /**
+     * <pre>
+     * The word as spoken (its normalized form).
+     * </pre>
+     *
+     * <code>string word = 1;</code>
+     * @return The word.
+     */
+    @java.lang.Override
+    public java.lang.String getWord() {
+      java.lang.Object ref = word_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        word_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * The word as spoken (its normalized form).
+     * </pre>
+     *
+     * <code>string word = 1;</code>
+     * @return The bytes for word.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getWordBytes() {
+      java.lang.Object ref = word_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        word_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int START_TIME_IN_S_FIELD_NUMBER = 2;
+    private float startTimeInS_ = 0F;
+    /**
+     * <pre>
+     * Start of the word, in seconds from the start of THIS response's audio.
+     * </pre>
+     *
+     * <code>float start_time_in_s = 2;</code>
+     * @return The startTimeInS.
+     */
+    @java.lang.Override
+    public float getStartTimeInS() {
+      return startTimeInS_;
+    }
+
+    public static final int END_TIME_IN_S_FIELD_NUMBER = 3;
+    private float endTimeInS_ = 0F;
+    /**
+     * <pre>
+     * End of the word, in seconds from the start of THIS response's audio.
+     * </pre>
+     *
+     * <code>float end_time_in_s = 3;</code>
+     * @return The endTimeInS.
+     */
+    @java.lang.Override
+    public float getEndTimeInS() {
+      return endTimeInS_;
+    }
+
+    public static final int TEXT_START_CHAR_FIELD_NUMBER = 4;
+    private int textStartChar_ = 0;
+    /**
+     * <pre>
+     * Optional. Unicode code point offset into StreamingSynthesizeRequest.text where the word starts. Unset when
+     * the word could not be mapped 1:1 onto the request text.
+     * </pre>
+     *
+     * <code>optional int32 text_start_char = 4;</code>
+     * @return Whether the textStartChar field is set.
+     */
+    @java.lang.Override
+    public boolean hasTextStartChar() {
+      return ((bitField0_ & 0x00000001) != 0);
+    }
+    /**
+     * <pre>
+     * Optional. Unicode code point offset into StreamingSynthesizeRequest.text where the word starts. Unset when
+     * the word could not be mapped 1:1 onto the request text.
+     * </pre>
+     *
+     * <code>optional int32 text_start_char = 4;</code>
+     * @return The textStartChar.
+     */
+    @java.lang.Override
+    public int getTextStartChar() {
+      return textStartChar_;
+    }
+
+    public static final int TEXT_END_CHAR_FIELD_NUMBER = 5;
+    private int textEndChar_ = 0;
+    /**
+     * <pre>
+     * Optional. Exclusive end offset of the word, same unit and text. Set if and only if text_start_char is set.
+     * </pre>
+     *
+     * <code>optional int32 text_end_char = 5;</code>
+     * @return Whether the textEndChar field is set.
+     */
+    @java.lang.Override
+    public boolean hasTextEndChar() {
+      return ((bitField0_ & 0x00000002) != 0);
+    }
+    /**
+     * <pre>
+     * Optional. Exclusive end offset of the word, same unit and text. Set if and only if text_start_char is set.
+     * </pre>
+     *
+     * <code>optional int32 text_end_char = 5;</code>
+     * @return The textEndChar.
+     */
+    @java.lang.Override
+    public int getTextEndChar() {
+      return textEndChar_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(word_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 1, word_);
+      }
+      if (java.lang.Float.floatToRawIntBits(startTimeInS_) != 0) {
+        output.writeFloat(2, startTimeInS_);
+      }
+      if (java.lang.Float.floatToRawIntBits(endTimeInS_) != 0) {
+        output.writeFloat(3, endTimeInS_);
+      }
+      if (((bitField0_ & 0x00000001) != 0)) {
+        output.writeInt32(4, textStartChar_);
+      }
+      if (((bitField0_ & 0x00000002) != 0)) {
+        output.writeInt32(5, textEndChar_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+    private int computeSerializedSize_0() {
+      int size = 0;
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(word_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(1, word_);
+      }
+      if (java.lang.Float.floatToRawIntBits(startTimeInS_) != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeFloatSize(2, startTimeInS_);
+      }
+      if (java.lang.Float.floatToRawIntBits(endTimeInS_) != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeFloatSize(3, endTimeInS_);
+      }
+      if (((bitField0_ & 0x00000001) != 0)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(4, textStartChar_);
+      }
+      if (((bitField0_ & 0x00000002) != 0)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(5, textEndChar_);
+      }
+      return size;
+    }
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      size += computeSerializedSize_0();
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof ondewo.t2s.TextToSpeech.WordTiming)) {
+        return super.equals(obj);
+      }
+      ondewo.t2s.TextToSpeech.WordTiming other = (ondewo.t2s.TextToSpeech.WordTiming) obj;
+
+      if (!getWord()
+          .equals(other.getWord())) return false;
+      if (java.lang.Float.floatToIntBits(getStartTimeInS())
+          != java.lang.Float.floatToIntBits(
+              other.getStartTimeInS())) return false;
+      if (java.lang.Float.floatToIntBits(getEndTimeInS())
+          != java.lang.Float.floatToIntBits(
+              other.getEndTimeInS())) return false;
+      if (hasTextStartChar() != other.hasTextStartChar()) return false;
+      if (hasTextStartChar()) {
+        if (getTextStartChar()
+            != other.getTextStartChar()) return false;
+      }
+      if (hasTextEndChar() != other.hasTextEndChar()) return false;
+      if (hasTextEndChar()) {
+        if (getTextEndChar()
+            != other.getTextEndChar()) return false;
+      }
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + WORD_FIELD_NUMBER;
+      hash = (53 * hash) + getWord().hashCode();
+      hash = (37 * hash) + START_TIME_IN_S_FIELD_NUMBER;
+      hash = (53 * hash) + java.lang.Float.floatToIntBits(
+          getStartTimeInS());
+      hash = (37 * hash) + END_TIME_IN_S_FIELD_NUMBER;
+      hash = (53 * hash) + java.lang.Float.floatToIntBits(
+          getEndTimeInS());
+      if (hasTextStartChar()) {
+        hash = (37 * hash) + TEXT_START_CHAR_FIELD_NUMBER;
+        hash = (53 * hash) + getTextStartChar();
+      }
+      if (hasTextEndChar()) {
+        hash = (37 * hash) + TEXT_END_CHAR_FIELD_NUMBER;
+        hash = (53 * hash) + getTextEndChar();
+      }
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static ondewo.t2s.TextToSpeech.WordTiming parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static ondewo.t2s.TextToSpeech.WordTiming parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static ondewo.t2s.TextToSpeech.WordTiming parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static ondewo.t2s.TextToSpeech.WordTiming parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static ondewo.t2s.TextToSpeech.WordTiming parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static ondewo.t2s.TextToSpeech.WordTiming parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static ondewo.t2s.TextToSpeech.WordTiming parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static ondewo.t2s.TextToSpeech.WordTiming parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static ondewo.t2s.TextToSpeech.WordTiming parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static ondewo.t2s.TextToSpeech.WordTiming parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static ondewo.t2s.TextToSpeech.WordTiming parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static ondewo.t2s.TextToSpeech.WordTiming parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(ondewo.t2s.TextToSpeech.WordTiming prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * <pre>
+     * &lt;p&gt;WordTiming message is used to report when one word is spoken inside a StreamingSynthesizeResponse's
+     * audio.&lt;/p&gt;
+     * </pre>
+     *
+     * Protobuf type {@code ondewo.t2s.WordTiming}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:ondewo.t2s.WordTiming)
+        ondewo.t2s.TextToSpeech.WordTimingOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return ondewo.t2s.TextToSpeech.internal_static_ondewo_t2s_WordTiming_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return ondewo.t2s.TextToSpeech.internal_static_ondewo_t2s_WordTiming_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                ondewo.t2s.TextToSpeech.WordTiming.class, ondewo.t2s.TextToSpeech.WordTiming.Builder.class);
+      }
+
+      // Construct using ondewo.t2s.TextToSpeech.WordTiming.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        word_ = "";
+        startTimeInS_ = 0F;
+        endTimeInS_ = 0F;
+        textStartChar_ = 0;
+        textEndChar_ = 0;
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return ondewo.t2s.TextToSpeech.internal_static_ondewo_t2s_WordTiming_descriptor;
+      }
+
+      @java.lang.Override
+      public ondewo.t2s.TextToSpeech.WordTiming getDefaultInstanceForType() {
+        return ondewo.t2s.TextToSpeech.WordTiming.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public ondewo.t2s.TextToSpeech.WordTiming build() {
+        ondewo.t2s.TextToSpeech.WordTiming result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public ondewo.t2s.TextToSpeech.WordTiming buildPartial() {
+        ondewo.t2s.TextToSpeech.WordTiming result = new ondewo.t2s.TextToSpeech.WordTiming(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(ondewo.t2s.TextToSpeech.WordTiming result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.word_ = word_;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.startTimeInS_ = startTimeInS_;
+        }
+        if (((from_bitField0_ & 0x00000004) != 0)) {
+          result.endTimeInS_ = endTimeInS_;
+        }
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000008) != 0)) {
+          result.textStartChar_ = textStartChar_;
+          to_bitField0_ |= 0x00000001;
+        }
+        if (((from_bitField0_ & 0x00000010) != 0)) {
+          result.textEndChar_ = textEndChar_;
+          to_bitField0_ |= 0x00000002;
+        }
+        result.bitField0_ |= to_bitField0_;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof ondewo.t2s.TextToSpeech.WordTiming) {
+          return mergeFrom((ondewo.t2s.TextToSpeech.WordTiming)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(ondewo.t2s.TextToSpeech.WordTiming other) {
+        if (other == ondewo.t2s.TextToSpeech.WordTiming.getDefaultInstance()) return this;
+        if (!other.getWord().isEmpty()) {
+          word_ = other.word_;
+          bitField0_ |= 0x00000001;
+          onChanged();
+        }
+        if (java.lang.Float.floatToRawIntBits(other.getStartTimeInS()) != 0) {
+          setStartTimeInS(other.getStartTimeInS());
+        }
+        if (java.lang.Float.floatToRawIntBits(other.getEndTimeInS()) != 0) {
+          setEndTimeInS(other.getEndTimeInS());
+        }
+        if (other.hasTextStartChar()) {
+          setTextStartChar(other.getTextStartChar());
+        }
+        if (other.hasTextEndChar()) {
+          setTextEndChar(other.getTextEndChar());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                word_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 10
+              case 21: {
+                startTimeInS_ = input.readFloat();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 21
+              case 29: {
+                endTimeInS_ = input.readFloat();
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 29
+              case 32: {
+                textStartChar_ = input.readInt32();
+                bitField0_ |= 0x00000008;
+                break;
+              } // case 32
+              case 40: {
+                textEndChar_ = input.readInt32();
+                bitField0_ |= 0x00000010;
+                break;
+              } // case 40
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private java.lang.Object word_ = "";
+      /**
+       * <pre>
+       * The word as spoken (its normalized form).
+       * </pre>
+       *
+       * <code>string word = 1;</code>
+       * @return The word.
+       */
+      public java.lang.String getWord() {
+        java.lang.Object ref = word_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          word_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * The word as spoken (its normalized form).
+       * </pre>
+       *
+       * <code>string word = 1;</code>
+       * @return The bytes for word.
+       */
+      public com.google.protobuf.ByteString
+          getWordBytes() {
+        java.lang.Object ref = word_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          word_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * The word as spoken (its normalized form).
+       * </pre>
+       *
+       * <code>string word = 1;</code>
+       * @param value The word to set.
+       * @return This builder for chaining.
+       */
+      public Builder setWord(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        word_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * The word as spoken (its normalized form).
+       * </pre>
+       *
+       * <code>string word = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearWord() {
+        word_ = getDefaultInstance().getWord();
+        bitField0_ = (bitField0_ & ~0x00000001);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * The word as spoken (its normalized form).
+       * </pre>
+       *
+       * <code>string word = 1;</code>
+       * @param value The bytes for word to set.
+       * @return This builder for chaining.
+       */
+      public Builder setWordBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        word_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+
+      private float startTimeInS_ ;
+      /**
+       * <pre>
+       * Start of the word, in seconds from the start of THIS response's audio.
+       * </pre>
+       *
+       * <code>float start_time_in_s = 2;</code>
+       * @return The startTimeInS.
+       */
+      @java.lang.Override
+      public float getStartTimeInS() {
+        return startTimeInS_;
+      }
+      /**
+       * <pre>
+       * Start of the word, in seconds from the start of THIS response's audio.
+       * </pre>
+       *
+       * <code>float start_time_in_s = 2;</code>
+       * @param value The startTimeInS to set.
+       * @return This builder for chaining.
+       */
+      public Builder setStartTimeInS(float value) {
+
+        startTimeInS_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Start of the word, in seconds from the start of THIS response's audio.
+       * </pre>
+       *
+       * <code>float start_time_in_s = 2;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearStartTimeInS() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        startTimeInS_ = 0F;
+        onChanged();
+        return this;
+      }
+
+      private float endTimeInS_ ;
+      /**
+       * <pre>
+       * End of the word, in seconds from the start of THIS response's audio.
+       * </pre>
+       *
+       * <code>float end_time_in_s = 3;</code>
+       * @return The endTimeInS.
+       */
+      @java.lang.Override
+      public float getEndTimeInS() {
+        return endTimeInS_;
+      }
+      /**
+       * <pre>
+       * End of the word, in seconds from the start of THIS response's audio.
+       * </pre>
+       *
+       * <code>float end_time_in_s = 3;</code>
+       * @param value The endTimeInS to set.
+       * @return This builder for chaining.
+       */
+      public Builder setEndTimeInS(float value) {
+
+        endTimeInS_ = value;
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * End of the word, in seconds from the start of THIS response's audio.
+       * </pre>
+       *
+       * <code>float end_time_in_s = 3;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearEndTimeInS() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        endTimeInS_ = 0F;
+        onChanged();
+        return this;
+      }
+
+      private int textStartChar_ ;
+      /**
+       * <pre>
+       * Optional. Unicode code point offset into StreamingSynthesizeRequest.text where the word starts. Unset when
+       * the word could not be mapped 1:1 onto the request text.
+       * </pre>
+       *
+       * <code>optional int32 text_start_char = 4;</code>
+       * @return Whether the textStartChar field is set.
+       */
+      @java.lang.Override
+      public boolean hasTextStartChar() {
+        return ((bitField0_ & 0x00000008) != 0);
+      }
+      /**
+       * <pre>
+       * Optional. Unicode code point offset into StreamingSynthesizeRequest.text where the word starts. Unset when
+       * the word could not be mapped 1:1 onto the request text.
+       * </pre>
+       *
+       * <code>optional int32 text_start_char = 4;</code>
+       * @return The textStartChar.
+       */
+      @java.lang.Override
+      public int getTextStartChar() {
+        return textStartChar_;
+      }
+      /**
+       * <pre>
+       * Optional. Unicode code point offset into StreamingSynthesizeRequest.text where the word starts. Unset when
+       * the word could not be mapped 1:1 onto the request text.
+       * </pre>
+       *
+       * <code>optional int32 text_start_char = 4;</code>
+       * @param value The textStartChar to set.
+       * @return This builder for chaining.
+       */
+      public Builder setTextStartChar(int value) {
+
+        textStartChar_ = value;
+        bitField0_ |= 0x00000008;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Optional. Unicode code point offset into StreamingSynthesizeRequest.text where the word starts. Unset when
+       * the word could not be mapped 1:1 onto the request text.
+       * </pre>
+       *
+       * <code>optional int32 text_start_char = 4;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearTextStartChar() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        textStartChar_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int textEndChar_ ;
+      /**
+       * <pre>
+       * Optional. Exclusive end offset of the word, same unit and text. Set if and only if text_start_char is set.
+       * </pre>
+       *
+       * <code>optional int32 text_end_char = 5;</code>
+       * @return Whether the textEndChar field is set.
+       */
+      @java.lang.Override
+      public boolean hasTextEndChar() {
+        return ((bitField0_ & 0x00000010) != 0);
+      }
+      /**
+       * <pre>
+       * Optional. Exclusive end offset of the word, same unit and text. Set if and only if text_start_char is set.
+       * </pre>
+       *
+       * <code>optional int32 text_end_char = 5;</code>
+       * @return The textEndChar.
+       */
+      @java.lang.Override
+      public int getTextEndChar() {
+        return textEndChar_;
+      }
+      /**
+       * <pre>
+       * Optional. Exclusive end offset of the word, same unit and text. Set if and only if text_start_char is set.
+       * </pre>
+       *
+       * <code>optional int32 text_end_char = 5;</code>
+       * @param value The textEndChar to set.
+       * @return This builder for chaining.
+       */
+      public Builder setTextEndChar(int value) {
+
+        textEndChar_ = value;
+        bitField0_ |= 0x00000010;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Optional. Exclusive end offset of the word, same unit and text. Set if and only if text_start_char is set.
+       * </pre>
+       *
+       * <code>optional int32 text_end_char = 5;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearTextEndChar() {
+        bitField0_ = (bitField0_ & ~0x00000010);
+        textEndChar_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:ondewo.t2s.WordTiming)
+    }
+
+    // @@protoc_insertion_point(class_scope:ondewo.t2s.WordTiming)
+    private static final ondewo.t2s.TextToSpeech.WordTiming DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new ondewo.t2s.TextToSpeech.WordTiming();
+    }
+
+    public static ondewo.t2s.TextToSpeech.WordTiming getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<WordTiming>
+        PARSER = new com.google.protobuf.AbstractParser<WordTiming>() {
+      @java.lang.Override
+      public WordTiming parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<WordTiming> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<WordTiming> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public ondewo.t2s.TextToSpeech.WordTiming getDefaultInstanceForType() {
       return DEFAULT_INSTANCE;
     }
 
@@ -70349,6 +72185,11 @@ public final class TextToSpeech extends com.google.protobuf.GeneratedFile {
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_ondewo_t2s_StreamingSynthesizeResponse_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_ondewo_t2s_WordTiming_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_ondewo_t2s_WordTiming_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_ondewo_t2s_NormalizeTextRequest_descriptor;
   private static final 
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
@@ -70652,215 +72493,223 @@ public final class TextToSpeech extends com.google.protobuf.GeneratedFile {
       "\022\024\n\014audio_length\030\004 \001(\002\022\014\n\004text\030\005 \001(\t\022)\n\006" +
       "config\030\006 \001(\0132\031.ondewo.t2s.RequestConfig\022" +
       "\027\n\017normalized_text\030\007 \001(\t\022\023\n\013sample_rate\030" +
-      "\010 \001(\002\"\326\001\n\033StreamingSynthesizeResponse\022\022\n" +
+      "\010 \001(\002\"\344\002\n\033StreamingSynthesizeResponse\022\022\n" +
       "\naudio_uuid\030\001 \001(\t\022\r\n\005audio\030\002 \001(\014\022\027\n\017gene" +
       "ration_time\030\003 \001(\002\022\024\n\014audio_length\030\004 \001(\002\022" +
       "\014\n\004text\030\005 \001(\t\022)\n\006config\030\006 \001(\0132\031.ondewo.t" +
       "2s.RequestConfig\022\027\n\017normalized_text\030\007 \001(" +
-      "\t\022\023\n\013sample_rate\030\010 \001(\002\"=\n\024NormalizeTextR" +
-      "equest\022\027\n\017t2s_pipeline_id\030\001 \001(\t\022\014\n\004text\030" +
-      "\002 \001(\t\"0\n\025NormalizeTextResponse\022\027\n\017normal" +
-      "ized_text\030\001 \001(\t\",\n\031T2SGetServiceInfoResp" +
-      "onse\022\017\n\007version\030\001 \001(\t\"\204\001\n\027ListT2sPipelin" +
-      "esRequest\022\021\n\tlanguages\030\001 \003(\t\022\025\n\rspeaker_" +
-      "sexes\030\002 \003(\t\022\027\n\017pipeline_owners\030\003 \003(\t\022\025\n\r" +
-      "speaker_names\030\004 \003(\t\022\017\n\007domains\030\005 \003(\t\"L\n\030" +
-      "ListT2sPipelinesResponse\0220\n\tpipelines\030\001 " +
-      "\003(\0132\035.ondewo.t2s.Text2SpeechConfig\"q\n\027Li" +
-      "stT2sLanguagesRequest\022\025\n\rspeaker_sexes\030\001" +
-      " \003(\t\022\027\n\017pipeline_owners\030\002 \003(\t\022\025\n\rspeaker" +
-      "_names\030\003 \003(\t\022\017\n\007domains\030\004 \003(\t\"-\n\030ListT2s" +
-      "LanguagesResponse\022\021\n\tlanguages\030\001 \003(\t\"q\n\025" +
-      "ListT2sDomainsRequest\022\025\n\rspeaker_sexes\030\001" +
-      " \003(\t\022\027\n\017pipeline_owners\030\002 \003(\t\022\025\n\rspeaker" +
-      "_names\030\003 \003(\t\022\021\n\tlanguages\030\004 \003(\t\")\n\026ListT" +
-      "2sDomainsResponse\022\017\n\007domains\030\001 \003(\t\"8\n$Li" +
-      "stT2sNormalizationPipelinesRequest\022\020\n\010la" +
-      "nguage\030\001 \001(\t\"L\n%ListT2sNormalizationPipe" +
-      "linesResponse\022#\n\033t2s_normalization_pipel" +
-      "ines\030\001 \003(\t\"\033\n\rT2sPipelineId\022\n\n\002id\030\001 \001(\t\"" +
-      "\366\001\n\021Text2SpeechConfig\022\n\n\002id\030\001 \001(\t\022/\n\013des" +
-      "cription\030\002 \001(\0132\032.ondewo.t2s.T2SDescripti" +
-      "on\022\016\n\006active\030\003 \001(\010\022+\n\tinference\030\004 \001(\0132\030." +
-      "ondewo.t2s.T2SInference\0223\n\rnormalization" +
-      "\030\005 \001(\0132\034.ondewo.t2s.T2SNormalization\0222\n\016" +
-      "postprocessing\030\006 \001(\0132\032.ondewo.t2s.Postpr" +
-      "ocessing\"\207\001\n\016T2SDescription\022\020\n\010language\030" +
-      "\001 \001(\t\022\023\n\013speaker_sex\030\002 \001(\t\022\026\n\016pipeline_o" +
-      "wner\030\003 \001(\t\022\020\n\010comments\030\004 \001(\t\022\024\n\014speaker_" +
-      "name\030\005 \001(\t\022\016\n\006domain\030\006 \001(\t\"\266\001\n\014T2SInfere" +
-      "nce\022\014\n\004type\030\001 \001(\t\022;\n\023composite_inference" +
-      "\030\002 \001(\0132\036.ondewo.t2s.CompositeInference\0225" +
-      "\n\020single_inference\030\003 \001(\0132\033.ondewo.t2s.Si" +
-      "ngleInference\022$\n\007caching\030\004 \001(\0132\023.ondewo." +
-      "t2s.Caching\"f\n\022CompositeInference\022&\n\010tex" +
-      "t2mel\030\001 \001(\0132\024.ondewo.t2s.Text2Mel\022(\n\tmel" +
-      "2audio\030\002 \001(\0132\025.ondewo.t2s.Mel2Audio\"=\n\017S" +
-      "ingleInference\022*\n\ntext2audio\030\001 \001(\0132\026.ond" +
-      "ewo.t2s.Text2Audio\"s\n\010Text2Mel\022\014\n\004type\030\001" +
-      " \001(\t\022%\n\010glow_tts\030\002 \001(\0132\023.ondewo.t2s.Glow" +
-      "TTS\0222\n\017glow_tts_triton\030\003 \001(\0132\031.ondewo.t2" +
-      "s.GlowTTSTriton\"\374\003\n\nText2Audio\022\014\n\004type\030\001" +
-      " \001(\t\022\036\n\004vits\030\002 \001(\0132\020.ondewo.t2s.Vits\022+\n\013" +
-      "vits_triton\030\003 \001(\0132\026.ondewo.t2s.VitsTrito" +
-      "n\022K\n\034t2s_cloud_service_elevenlabs\030\004 \001(\0132" +
-      "%.ondewo.t2s.T2sCloudServiceElevenLabs\022C" +
-      "\n\030t2s_cloud_service_amazon\030\005 \001(\0132!.ondew" +
-      "o.t2s.T2sCloudServiceAmazon\022C\n\030t2s_cloud" +
-      "_service_google\030\006 \001(\0132!.ondewo.t2s.T2sCl" +
-      "oudServiceGoogle\022I\n\033t2s_cloud_service_mi" +
-      "crosoft\030\007 \001(\0132$.ondewo.t2s.T2sCloudServi" +
-      "ceMicrosoft\022?\n\026qwen3_tts_custom_voice\030\010 " +
-      "\001(\0132\037.ondewo.t2s.Qwen3TtsCustomVoice\0220\n\016" +
-      "qwen3_tts_base\030\t \001(\0132\030.ondewo.t2s.Qwen3T" +
-      "tsBase\"\224\001\n\007GlowTTS\022\022\n\nbatch_size\030\001 \001(\003\022\017" +
-      "\n\007use_gpu\030\002 \001(\010\022\024\n\014length_scale\030\003 \001(\002\022\023\n" +
-      "\013noise_scale\030\004 \001(\002\022\014\n\004path\030\005 \001(\t\022\020\n\010clea" +
-      "ners\030\006 \003(\t\022\031\n\021param_config_path\030\007 \001(\t\"\347\001" +
-      "\n\rGlowTTSTriton\022\022\n\nbatch_size\030\001 \001(\003\022\024\n\014l" +
-      "ength_scale\030\002 \001(\002\022\023\n\013noise_scale\030\003 \001(\002\022\020" +
-      "\n\010cleaners\030\004 \003(\t\022\027\n\017max_text_length\030\005 \001(" +
-      "\003\022\031\n\021param_config_path\030\006 \001(\t\022\031\n\021triton_m" +
-      "odel_name\030\007 \001(\t\022\032\n\022triton_server_host\030\010 " +
-      "\001(\t\022\032\n\022triton_server_port\030\t \001(\003\"\221\001\n\004Vits" +
-      "\022\022\n\nbatch_size\030\001 \001(\003\022\017\n\007use_gpu\030\002 \001(\010\022\024\n" +
-      "\014length_scale\030\003 \001(\002\022\023\n\013noise_scale\030\004 \001(\002" +
-      "\022\014\n\004path\030\005 \001(\t\022\020\n\010cleaners\030\006 \003(\t\022\031\n\021para" +
-      "m_config_path\030\007 \001(\t\"\344\001\n\nVitsTriton\022\022\n\nba" +
-      "tch_size\030\001 \001(\003\022\024\n\014length_scale\030\002 \001(\002\022\023\n\013" +
-      "noise_scale\030\003 \001(\002\022\020\n\010cleaners\030\004 \003(\t\022\027\n\017m" +
-      "ax_text_length\030\005 \001(\003\022\031\n\021param_config_pat" +
-      "h\030\006 \001(\t\022\031\n\021triton_model_name\030\007 \001(\t\022\032\n\022tr" +
-      "iton_server_host\030\010 \001(\t\022\032\n\022triton_server_" +
-      "port\030\t \001(\003\"\253\001\n\031T2sCloudServiceElevenLabs" +
-      "\022\025\n\rlanguage_code\030\001 \001(\t\022\020\n\010model_id\030\002 \001(" +
-      "\t\022\020\n\010voice_id\030\003 \001(\t\0221\n\016voice_settings\030\004 " +
-      "\001(\0132\031.ondewo.t2s.VoiceSettings\022 \n\030apply_" +
-      "text_normalization\030\005 \001(\t\"f\n\rVoiceSetting" +
-      "s\022\021\n\tstability\030\001 \001(\002\022\030\n\020similarity_boost" +
-      "\030\002 \001(\002\022\r\n\005style\030\003 \001(\002\022\031\n\021use_speaker_boo" +
-      "st\030\004 \001(\010\";\n\025T2sCloudServiceAmazon\022\020\n\010voi" +
-      "ce_id\030\001 \001(\t\022\020\n\010model_id\030\002 \001(\t\"\201\001\n\025T2sClo" +
-      "udServiceGoogle\022\020\n\010voice_id\030\001 \001(\t\022\025\n\rspe" +
-      "aking_rate\030\002 \001(\002\022\026\n\016volume_gain_db\030\003 \001(\002" +
-      "\022\r\n\005pitch\030\004 \001(\002\022\030\n\020speaker_language\030\005 \001(" +
-      "\t\"I\n\030T2sCloudServiceMicrosoft\022\020\n\010voice_i" +
-      "d\030\001 \001(\t\022\033\n\023use_default_speaker\030\002 \001(\010\"\346\001\n" +
-      "\023Qwen3TtsCustomVoice\022\020\n\010voice_id\030\001 \001(\t\022\022" +
-      "\n\nmodel_name\030\002 \001(\t\022\020\n\010language\030\003 \001(\t\022\035\n\025" +
-      "qwen3_tts_server_host\030\004 \001(\t\022\035\n\025qwen3_tts" +
-      "_server_port\030\005 \001(\003\022=\n\027qwen3_tts_server_h" +
-      "eader\030\006 \001(\0132\027.google.protobuf.StructH\000\210\001" +
-      "\001B\032\n\030_qwen3_tts_server_header\"\345\001\n\014Qwen3T" +
-      "tsBase\022\022\n\nmodel_name\030\001 \001(\t\022\020\n\010language\030\002" +
-      " \001(\t\022\026\n\016embedding_path\030\003 \001(\t\022\035\n\025qwen3_tt" +
-      "s_server_host\030\004 \001(\t\022\035\n\025qwen3_tts_server_" +
-      "port\030\005 \001(\003\022=\n\027qwen3_tts_server_header\030\006 " +
-      "\001(\0132\027.google.protobuf.StructH\000\210\001\001B\032\n\030_qw" +
-      "en3_tts_server_header\"\252\001\n\tMel2Audio\022\014\n\004t" +
-      "ype\030\001 \001(\t\0224\n\020mb_melgan_triton\030\002 \001(\0132\032.on" +
-      "dewo.t2s.MbMelganTriton\022%\n\010hifi_gan\030\003 \001(" +
-      "\0132\023.ondewo.t2s.HiFiGan\0222\n\017hifi_gan_trito" +
-      "n\030\004 \001(\0132\031.ondewo.t2s.HiFiGanTriton\"W\n\007Hi" +
-      "FiGan\022\017\n\007use_gpu\030\001 \001(\010\022\022\n\nbatch_size\030\002 \001" +
-      "(\003\022\023\n\013config_path\030\003 \001(\t\022\022\n\nmodel_path\030\004 " +
-      "\001(\t\"w\n\rHiFiGanTriton\022\023\n\013config_path\030\001 \001(" +
-      "\t\022\031\n\021triton_model_name\030\002 \001(\t\022\032\n\022triton_s" +
-      "erver_host\030\003 \001(\t\022\032\n\022triton_server_port\030\004" +
-      " \001(\003\"\214\001\n\016MbMelganTriton\022\023\n\013config_path\030\001" +
-      " \001(\t\022\022\n\nstats_path\030\002 \001(\t\022\031\n\021triton_model" +
-      "_name\030\003 \001(\t\022\032\n\022triton_server_host\030\004 \001(\t\022" +
-      "\032\n\022triton_server_port\030\005 \001(\003\"\217\001\n\007Caching\022" +
-      "\016\n\006active\030\001 \001(\010\022\035\n\025memory_cache_max_size" +
-      "\030\002 \001(\003\022\025\n\rsampling_rate\030\003 \001(\003\022\022\n\nload_ca" +
-      "che\030\004 \001(\010\022\022\n\nsave_cache\030\005 \001(\010\022\026\n\016cache_s" +
-      "ave_dir\030\006 \001(\t\"\206\002\n\020T2SNormalization\022\020\n\010la" +
-      "nguage\030\001 \001(\t\022\020\n\010pipeline\030\002 \003(\t\022\034\n\024custom" +
-      "_phonemizer_id\030\003 \001(\t\022?\n\024custom_length_sc" +
-      "ales\030\004 \001(\0132!.ondewo.t2s.T2SCustomLengthS" +
-      "cales\022\027\n\017arpabet_mapping\030\005 \001(\t\022\027\n\017numeri" +
-      "c_mapping\030\006 \001(\t\022\031\n\021callsigns_mapping\030\007 \001" +
-      "(\t\022\"\n\032phoneme_correction_mapping\030\010 \001(\t\"\260" +
-      "\001\n\016Postprocessing\022\024\n\014silence_secs\030\001 \001(\002\022" +
-      "\020\n\010pipeline\030\002 \003(\t\022$\n\007logmmse\030\003 \001(\0132\023.ond" +
-      "ewo.t2s.Logmnse\022\"\n\006wiener\030\004 \001(\0132\022.ondewo" +
-      ".t2s.Wiener\022,\n\013apodization\030\005 \001(\0132\027.ondew" +
-      "o.t2s.Apodization\"N\n\007Logmnse\022\025\n\rinitial_" +
-      "noise\030\001 \001(\003\022\023\n\013window_size\030\002 \001(\003\022\027\n\017nois" +
-      "e_threshold\030\003 \001(\002\"a\n\006Wiener\022\021\n\tframe_len" +
-      "\030\001 \001(\003\022\021\n\tlpc_order\030\002 \001(\003\022\022\n\niterations\030" +
-      "\003 \001(\003\022\r\n\005alpha\030\004 \001(\002\022\016\n\006thresh\030\005 \001(\002\"\'\n\013" +
-      "Apodization\022\030\n\020apodization_secs\030\001 \001(\002\"\250\001" +
-      "\n\025T2SCustomLengthScales\022\014\n\004text\030\001 \001(\002\022\r\n" +
-      "\005email\030\002 \001(\002\022\013\n\003url\030\003 \001(\002\022\r\n\005phone\030\004 \001(\002" +
-      "\022\r\n\005spell\030\005 \001(\002\022\030\n\020spell_with_names\030\006 \001(" +
-      "\002\022\025\n\rcallsign_long\030\007 \001(\002\022\026\n\016callsign_sho" +
-      "rt\030\010 \001(\002\"\032\n\014PhonemizerId\022\n\n\002id\030\001 \001(\t\"B\n\025" +
-      "CustomPhonemizerProto\022\n\n\002id\030\001 \001(\t\022\035\n\004map" +
-      "s\030\002 \003(\0132\017.ondewo.t2s.Map\"+\n\003Map\022\014\n\004word\030" +
-      "\001 \001(\t\022\026\n\016phoneme_groups\030\002 \001(\t\"V\n\034ListCus" +
-      "tomPhonemizerResponse\0226\n\013phonemizers\030\001 \003" +
-      "(\0132!.ondewo.t2s.CustomPhonemizerProto\"3\n" +
-      "\033ListCustomPhonemizerRequest\022\024\n\014pipeline" +
-      "_ids\030\001 \003(\t\"\330\001\n\035UpdateCustomPhonemizerReq" +
-      "uest\022\n\n\002id\030\001 \001(\t\022M\n\rupdate_method\030\002 \001(\0162" +
-      "6.ondewo.t2s.UpdateCustomPhonemizerReque" +
-      "st.UpdateMethod\022\035\n\004maps\030\003 \003(\0132\017.ondewo.t" +
-      "2s.Map\"=\n\014UpdateMethod\022\017\n\013extend_hard\020\000\022" +
-      "\017\n\013extend_soft\020\001\022\013\n\007replace\020\002\"N\n\035CreateC" +
-      "ustomPhonemizerRequest\022\016\n\006prefix\030\001 \001(\t\022\035" +
-      "\n\004maps\030\002 \003(\0132\017.ondewo.t2s.Map\"\206\001\n\023VoiceC" +
-      "loningRequest\022\024\n\014sample_audio\030\001 \001(\014\022\025\n\rt" +
-      "ranscription\030\002 \001(\t\022\024\n\014speaker_name\030\003 \001(\t" +
-      "\022\030\n\020speaker_language\030\004 \001(\t\022\022\n\nmodel_name" +
-      "\030\005 \001(\t*X\n\003Pcm\022\n\n\006PCM_16\020\000\022\n\n\006PCM_24\020\001\022\n\n" +
-      "\006PCM_32\020\002\022\n\n\006PCM_S8\020\003\022\n\n\006PCM_U8\020\004\022\t\n\005FLO" +
-      "AT\020\005\022\n\n\006DOUBLE\020\006*M\n\013AudioFormat\022\007\n\003wav\020\000" +
-      "\022\010\n\004flac\020\001\022\007\n\003caf\020\002\022\007\n\003mp3\020\003\022\007\n\003aac\020\004\022\007\n" +
-      "\003ogg\020\005\022\007\n\003wma\020\0062\261\r\n\013Text2Speech\022K\n\nSynth" +
-      "esize\022\035.ondewo.t2s.SynthesizeRequest\032\036.o" +
-      "ndewo.t2s.SynthesizeResponse\022Z\n\017BatchSyn" +
-      "thesize\022\".ondewo.t2s.BatchSynthesizeRequ" +
-      "est\032#.ondewo.t2s.BatchSynthesizeResponse" +
-      "\022j\n\023StreamingSynthesize\022&.ondewo.t2s.Str" +
-      "eamingSynthesizeRequest\032\'.ondewo.t2s.Str" +
-      "eamingSynthesizeResponse(\0010\001\022T\n\rNormaliz" +
-      "eText\022 .ondewo.t2s.NormalizeTextRequest\032" +
-      "!.ondewo.t2s.NormalizeTextResponse\022J\n\016Ge" +
-      "tT2sPipeline\022\031.ondewo.t2s.T2sPipelineId\032" +
-      "\035.ondewo.t2s.Text2SpeechConfig\022M\n\021Create" +
-      "T2sPipeline\022\035.ondewo.t2s.Text2SpeechConf" +
-      "ig\032\031.ondewo.t2s.T2sPipelineId\022F\n\021DeleteT" +
-      "2sPipeline\022\031.ondewo.t2s.T2sPipelineId\032\026." +
-      "google.protobuf.Empty\022J\n\021UpdateT2sPipeli" +
-      "ne\022\035.ondewo.t2s.Text2SpeechConfig\032\026.goog" +
-      "le.protobuf.Empty\022]\n\020ListT2sPipelines\022#." +
-      "ondewo.t2s.ListT2sPipelinesRequest\032$.ond" +
-      "ewo.t2s.ListT2sPipelinesResponse\022]\n\020List" +
-      "T2sLanguages\022#.ondewo.t2s.ListT2sLanguag" +
-      "esRequest\032$.ondewo.t2s.ListT2sLanguagesR" +
-      "esponse\022W\n\016ListT2sDomains\022!.ondewo.t2s.L" +
-      "istT2sDomainsRequest\032\".ondewo.t2s.ListT2" +
-      "sDomainsResponse\022\204\001\n\035ListT2sNormalizatio" +
-      "nPipelines\0220.ondewo.t2s.ListT2sNormaliza" +
-      "tionPipelinesRequest\0321.ondewo.t2s.ListT2" +
-      "sNormalizationPipelinesResponse\022O\n\016GetSe" +
-      "rviceInfo\022\026.google.protobuf.Empty\032%.onde" +
-      "wo.t2s.T2SGetServiceInfoResponse\022R\n\023GetC" +
-      "ustomPhonemizer\022\030.ondewo.t2s.PhonemizerI" +
-      "d\032!.ondewo.t2s.CustomPhonemizerProto\022]\n\026" +
-      "CreateCustomPhonemizer\022).ondewo.t2s.Crea" +
-      "teCustomPhonemizerRequest\032\030.ondewo.t2s.P" +
-      "honemizerId\022J\n\026DeleteCustomPhonemizer\022\030." +
-      "ondewo.t2s.PhonemizerId\032\026.google.protobu" +
-      "f.Empty\022f\n\026UpdateCustomPhonemizer\022).onde" +
-      "wo.t2s.UpdateCustomPhonemizerRequest\032!.o" +
-      "ndewo.t2s.CustomPhonemizerProto\022i\n\024ListC" +
-      "ustomPhonemizer\022\'.ondewo.t2s.ListCustomP" +
-      "honemizerRequest\032(.ondewo.t2s.ListCustom" +
-      "PhonemizerResponse\022G\n\014VoiceCloning\022\037.ond" +
-      "ewo.t2s.VoiceCloningRequest\032\026.google.pro" +
-      "tobuf.Emptyb\006proto3"
+      "\t\022\023\n\013sample_rate\030\010 \001(\002\022\034\n\017text_start_cha" +
+      "r\030\t \001(\005H\000\210\001\001\022\032\n\rtext_end_char\030\n \001(\005H\001\210\001\001" +
+      "\022,\n\014word_timings\030\013 \003(\0132\026.ondewo.t2s.Word" +
+      "TimingB\022\n\020_text_start_charB\020\n\016_text_end_" +
+      "char\"\252\001\n\nWordTiming\022\014\n\004word\030\001 \001(\t\022\027\n\017sta" +
+      "rt_time_in_s\030\002 \001(\002\022\025\n\rend_time_in_s\030\003 \001(" +
+      "\002\022\034\n\017text_start_char\030\004 \001(\005H\000\210\001\001\022\032\n\rtext_" +
+      "end_char\030\005 \001(\005H\001\210\001\001B\022\n\020_text_start_charB" +
+      "\020\n\016_text_end_char\"=\n\024NormalizeTextReques" +
+      "t\022\027\n\017t2s_pipeline_id\030\001 \001(\t\022\014\n\004text\030\002 \001(\t" +
+      "\"0\n\025NormalizeTextResponse\022\027\n\017normalized_" +
+      "text\030\001 \001(\t\",\n\031T2SGetServiceInfoResponse\022" +
+      "\017\n\007version\030\001 \001(\t\"\204\001\n\027ListT2sPipelinesReq" +
+      "uest\022\021\n\tlanguages\030\001 \003(\t\022\025\n\rspeaker_sexes" +
+      "\030\002 \003(\t\022\027\n\017pipeline_owners\030\003 \003(\t\022\025\n\rspeak" +
+      "er_names\030\004 \003(\t\022\017\n\007domains\030\005 \003(\t\"L\n\030ListT" +
+      "2sPipelinesResponse\0220\n\tpipelines\030\001 \003(\0132\035" +
+      ".ondewo.t2s.Text2SpeechConfig\"q\n\027ListT2s" +
+      "LanguagesRequest\022\025\n\rspeaker_sexes\030\001 \003(\t\022" +
+      "\027\n\017pipeline_owners\030\002 \003(\t\022\025\n\rspeaker_name" +
+      "s\030\003 \003(\t\022\017\n\007domains\030\004 \003(\t\"-\n\030ListT2sLangu" +
+      "agesResponse\022\021\n\tlanguages\030\001 \003(\t\"q\n\025ListT" +
+      "2sDomainsRequest\022\025\n\rspeaker_sexes\030\001 \003(\t\022" +
+      "\027\n\017pipeline_owners\030\002 \003(\t\022\025\n\rspeaker_name" +
+      "s\030\003 \003(\t\022\021\n\tlanguages\030\004 \003(\t\")\n\026ListT2sDom" +
+      "ainsResponse\022\017\n\007domains\030\001 \003(\t\"8\n$ListT2s" +
+      "NormalizationPipelinesRequest\022\020\n\010languag" +
+      "e\030\001 \001(\t\"L\n%ListT2sNormalizationPipelines" +
+      "Response\022#\n\033t2s_normalization_pipelines\030" +
+      "\001 \003(\t\"\033\n\rT2sPipelineId\022\n\n\002id\030\001 \001(\t\"\366\001\n\021T" +
+      "ext2SpeechConfig\022\n\n\002id\030\001 \001(\t\022/\n\013descript" +
+      "ion\030\002 \001(\0132\032.ondewo.t2s.T2SDescription\022\016\n" +
+      "\006active\030\003 \001(\010\022+\n\tinference\030\004 \001(\0132\030.ondew" +
+      "o.t2s.T2SInference\0223\n\rnormalization\030\005 \001(" +
+      "\0132\034.ondewo.t2s.T2SNormalization\0222\n\016postp" +
+      "rocessing\030\006 \001(\0132\032.ondewo.t2s.Postprocess" +
+      "ing\"\207\001\n\016T2SDescription\022\020\n\010language\030\001 \001(\t" +
+      "\022\023\n\013speaker_sex\030\002 \001(\t\022\026\n\016pipeline_owner\030" +
+      "\003 \001(\t\022\020\n\010comments\030\004 \001(\t\022\024\n\014speaker_name\030" +
+      "\005 \001(\t\022\016\n\006domain\030\006 \001(\t\"\266\001\n\014T2SInference\022\014" +
+      "\n\004type\030\001 \001(\t\022;\n\023composite_inference\030\002 \001(" +
+      "\0132\036.ondewo.t2s.CompositeInference\0225\n\020sin" +
+      "gle_inference\030\003 \001(\0132\033.ondewo.t2s.SingleI" +
+      "nference\022$\n\007caching\030\004 \001(\0132\023.ondewo.t2s.C" +
+      "aching\"f\n\022CompositeInference\022&\n\010text2mel" +
+      "\030\001 \001(\0132\024.ondewo.t2s.Text2Mel\022(\n\tmel2audi" +
+      "o\030\002 \001(\0132\025.ondewo.t2s.Mel2Audio\"=\n\017Single" +
+      "Inference\022*\n\ntext2audio\030\001 \001(\0132\026.ondewo.t" +
+      "2s.Text2Audio\"s\n\010Text2Mel\022\014\n\004type\030\001 \001(\t\022" +
+      "%\n\010glow_tts\030\002 \001(\0132\023.ondewo.t2s.GlowTTS\0222" +
+      "\n\017glow_tts_triton\030\003 \001(\0132\031.ondewo.t2s.Glo" +
+      "wTTSTriton\"\374\003\n\nText2Audio\022\014\n\004type\030\001 \001(\t\022" +
+      "\036\n\004vits\030\002 \001(\0132\020.ondewo.t2s.Vits\022+\n\013vits_" +
+      "triton\030\003 \001(\0132\026.ondewo.t2s.VitsTriton\022K\n\034" +
+      "t2s_cloud_service_elevenlabs\030\004 \001(\0132%.ond" +
+      "ewo.t2s.T2sCloudServiceElevenLabs\022C\n\030t2s" +
+      "_cloud_service_amazon\030\005 \001(\0132!.ondewo.t2s" +
+      ".T2sCloudServiceAmazon\022C\n\030t2s_cloud_serv" +
+      "ice_google\030\006 \001(\0132!.ondewo.t2s.T2sCloudSe" +
+      "rviceGoogle\022I\n\033t2s_cloud_service_microso" +
+      "ft\030\007 \001(\0132$.ondewo.t2s.T2sCloudServiceMic" +
+      "rosoft\022?\n\026qwen3_tts_custom_voice\030\010 \001(\0132\037" +
+      ".ondewo.t2s.Qwen3TtsCustomVoice\0220\n\016qwen3" +
+      "_tts_base\030\t \001(\0132\030.ondewo.t2s.Qwen3TtsBas" +
+      "e\"\224\001\n\007GlowTTS\022\022\n\nbatch_size\030\001 \001(\003\022\017\n\007use" +
+      "_gpu\030\002 \001(\010\022\024\n\014length_scale\030\003 \001(\002\022\023\n\013nois" +
+      "e_scale\030\004 \001(\002\022\014\n\004path\030\005 \001(\t\022\020\n\010cleaners\030" +
+      "\006 \003(\t\022\031\n\021param_config_path\030\007 \001(\t\"\347\001\n\rGlo" +
+      "wTTSTriton\022\022\n\nbatch_size\030\001 \001(\003\022\024\n\014length" +
+      "_scale\030\002 \001(\002\022\023\n\013noise_scale\030\003 \001(\002\022\020\n\010cle" +
+      "aners\030\004 \003(\t\022\027\n\017max_text_length\030\005 \001(\003\022\031\n\021" +
+      "param_config_path\030\006 \001(\t\022\031\n\021triton_model_" +
+      "name\030\007 \001(\t\022\032\n\022triton_server_host\030\010 \001(\t\022\032" +
+      "\n\022triton_server_port\030\t \001(\003\"\221\001\n\004Vits\022\022\n\nb" +
+      "atch_size\030\001 \001(\003\022\017\n\007use_gpu\030\002 \001(\010\022\024\n\014leng" +
+      "th_scale\030\003 \001(\002\022\023\n\013noise_scale\030\004 \001(\002\022\014\n\004p" +
+      "ath\030\005 \001(\t\022\020\n\010cleaners\030\006 \003(\t\022\031\n\021param_con" +
+      "fig_path\030\007 \001(\t\"\344\001\n\nVitsTriton\022\022\n\nbatch_s" +
+      "ize\030\001 \001(\003\022\024\n\014length_scale\030\002 \001(\002\022\023\n\013noise" +
+      "_scale\030\003 \001(\002\022\020\n\010cleaners\030\004 \003(\t\022\027\n\017max_te" +
+      "xt_length\030\005 \001(\003\022\031\n\021param_config_path\030\006 \001" +
+      "(\t\022\031\n\021triton_model_name\030\007 \001(\t\022\032\n\022triton_" +
+      "server_host\030\010 \001(\t\022\032\n\022triton_server_port\030" +
+      "\t \001(\003\"\253\001\n\031T2sCloudServiceElevenLabs\022\025\n\rl" +
+      "anguage_code\030\001 \001(\t\022\020\n\010model_id\030\002 \001(\t\022\020\n\010" +
+      "voice_id\030\003 \001(\t\0221\n\016voice_settings\030\004 \001(\0132\031" +
+      ".ondewo.t2s.VoiceSettings\022 \n\030apply_text_" +
+      "normalization\030\005 \001(\t\"f\n\rVoiceSettings\022\021\n\t" +
+      "stability\030\001 \001(\002\022\030\n\020similarity_boost\030\002 \001(" +
+      "\002\022\r\n\005style\030\003 \001(\002\022\031\n\021use_speaker_boost\030\004 " +
+      "\001(\010\";\n\025T2sCloudServiceAmazon\022\020\n\010voice_id" +
+      "\030\001 \001(\t\022\020\n\010model_id\030\002 \001(\t\"\201\001\n\025T2sCloudSer" +
+      "viceGoogle\022\020\n\010voice_id\030\001 \001(\t\022\025\n\rspeaking" +
+      "_rate\030\002 \001(\002\022\026\n\016volume_gain_db\030\003 \001(\002\022\r\n\005p" +
+      "itch\030\004 \001(\002\022\030\n\020speaker_language\030\005 \001(\t\"I\n\030" +
+      "T2sCloudServiceMicrosoft\022\020\n\010voice_id\030\001 \001" +
+      "(\t\022\033\n\023use_default_speaker\030\002 \001(\010\"\346\001\n\023Qwen" +
+      "3TtsCustomVoice\022\020\n\010voice_id\030\001 \001(\t\022\022\n\nmod" +
+      "el_name\030\002 \001(\t\022\020\n\010language\030\003 \001(\t\022\035\n\025qwen3" +
+      "_tts_server_host\030\004 \001(\t\022\035\n\025qwen3_tts_serv" +
+      "er_port\030\005 \001(\003\022=\n\027qwen3_tts_server_header" +
+      "\030\006 \001(\0132\027.google.protobuf.StructH\000\210\001\001B\032\n\030" +
+      "_qwen3_tts_server_header\"\345\001\n\014Qwen3TtsBas" +
+      "e\022\022\n\nmodel_name\030\001 \001(\t\022\020\n\010language\030\002 \001(\t\022" +
+      "\026\n\016embedding_path\030\003 \001(\t\022\035\n\025qwen3_tts_ser" +
+      "ver_host\030\004 \001(\t\022\035\n\025qwen3_tts_server_port\030" +
+      "\005 \001(\003\022=\n\027qwen3_tts_server_header\030\006 \001(\0132\027" +
+      ".google.protobuf.StructH\000\210\001\001B\032\n\030_qwen3_t" +
+      "ts_server_header\"\252\001\n\tMel2Audio\022\014\n\004type\030\001" +
+      " \001(\t\0224\n\020mb_melgan_triton\030\002 \001(\0132\032.ondewo." +
+      "t2s.MbMelganTriton\022%\n\010hifi_gan\030\003 \001(\0132\023.o" +
+      "ndewo.t2s.HiFiGan\0222\n\017hifi_gan_triton\030\004 \001" +
+      "(\0132\031.ondewo.t2s.HiFiGanTriton\"W\n\007HiFiGan" +
+      "\022\017\n\007use_gpu\030\001 \001(\010\022\022\n\nbatch_size\030\002 \001(\003\022\023\n" +
+      "\013config_path\030\003 \001(\t\022\022\n\nmodel_path\030\004 \001(\t\"w" +
+      "\n\rHiFiGanTriton\022\023\n\013config_path\030\001 \001(\t\022\031\n\021" +
+      "triton_model_name\030\002 \001(\t\022\032\n\022triton_server" +
+      "_host\030\003 \001(\t\022\032\n\022triton_server_port\030\004 \001(\003\"" +
+      "\214\001\n\016MbMelganTriton\022\023\n\013config_path\030\001 \001(\t\022" +
+      "\022\n\nstats_path\030\002 \001(\t\022\031\n\021triton_model_name" +
+      "\030\003 \001(\t\022\032\n\022triton_server_host\030\004 \001(\t\022\032\n\022tr" +
+      "iton_server_port\030\005 \001(\003\"\217\001\n\007Caching\022\016\n\006ac" +
+      "tive\030\001 \001(\010\022\035\n\025memory_cache_max_size\030\002 \001(" +
+      "\003\022\025\n\rsampling_rate\030\003 \001(\003\022\022\n\nload_cache\030\004" +
+      " \001(\010\022\022\n\nsave_cache\030\005 \001(\010\022\026\n\016cache_save_d" +
+      "ir\030\006 \001(\t\"\206\002\n\020T2SNormalization\022\020\n\010languag" +
+      "e\030\001 \001(\t\022\020\n\010pipeline\030\002 \003(\t\022\034\n\024custom_phon" +
+      "emizer_id\030\003 \001(\t\022?\n\024custom_length_scales\030" +
+      "\004 \001(\0132!.ondewo.t2s.T2SCustomLengthScales" +
+      "\022\027\n\017arpabet_mapping\030\005 \001(\t\022\027\n\017numeric_map" +
+      "ping\030\006 \001(\t\022\031\n\021callsigns_mapping\030\007 \001(\t\022\"\n" +
+      "\032phoneme_correction_mapping\030\010 \001(\t\"\260\001\n\016Po" +
+      "stprocessing\022\024\n\014silence_secs\030\001 \001(\002\022\020\n\010pi" +
+      "peline\030\002 \003(\t\022$\n\007logmmse\030\003 \001(\0132\023.ondewo.t" +
+      "2s.Logmnse\022\"\n\006wiener\030\004 \001(\0132\022.ondewo.t2s." +
+      "Wiener\022,\n\013apodization\030\005 \001(\0132\027.ondewo.t2s" +
+      ".Apodization\"N\n\007Logmnse\022\025\n\rinitial_noise" +
+      "\030\001 \001(\003\022\023\n\013window_size\030\002 \001(\003\022\027\n\017noise_thr" +
+      "eshold\030\003 \001(\002\"a\n\006Wiener\022\021\n\tframe_len\030\001 \001(" +
+      "\003\022\021\n\tlpc_order\030\002 \001(\003\022\022\n\niterations\030\003 \001(\003" +
+      "\022\r\n\005alpha\030\004 \001(\002\022\016\n\006thresh\030\005 \001(\002\"\'\n\013Apodi" +
+      "zation\022\030\n\020apodization_secs\030\001 \001(\002\"\250\001\n\025T2S" +
+      "CustomLengthScales\022\014\n\004text\030\001 \001(\002\022\r\n\005emai" +
+      "l\030\002 \001(\002\022\013\n\003url\030\003 \001(\002\022\r\n\005phone\030\004 \001(\002\022\r\n\005s" +
+      "pell\030\005 \001(\002\022\030\n\020spell_with_names\030\006 \001(\002\022\025\n\r" +
+      "callsign_long\030\007 \001(\002\022\026\n\016callsign_short\030\010 " +
+      "\001(\002\"\032\n\014PhonemizerId\022\n\n\002id\030\001 \001(\t\"B\n\025Custo" +
+      "mPhonemizerProto\022\n\n\002id\030\001 \001(\t\022\035\n\004maps\030\002 \003" +
+      "(\0132\017.ondewo.t2s.Map\"+\n\003Map\022\014\n\004word\030\001 \001(\t" +
+      "\022\026\n\016phoneme_groups\030\002 \001(\t\"V\n\034ListCustomPh" +
+      "onemizerResponse\0226\n\013phonemizers\030\001 \003(\0132!." +
+      "ondewo.t2s.CustomPhonemizerProto\"3\n\033List" +
+      "CustomPhonemizerRequest\022\024\n\014pipeline_ids\030" +
+      "\001 \003(\t\"\330\001\n\035UpdateCustomPhonemizerRequest\022" +
+      "\n\n\002id\030\001 \001(\t\022M\n\rupdate_method\030\002 \001(\01626.ond" +
+      "ewo.t2s.UpdateCustomPhonemizerRequest.Up" +
+      "dateMethod\022\035\n\004maps\030\003 \003(\0132\017.ondewo.t2s.Ma" +
+      "p\"=\n\014UpdateMethod\022\017\n\013extend_hard\020\000\022\017\n\013ex" +
+      "tend_soft\020\001\022\013\n\007replace\020\002\"N\n\035CreateCustom" +
+      "PhonemizerRequest\022\016\n\006prefix\030\001 \001(\t\022\035\n\004map" +
+      "s\030\002 \003(\0132\017.ondewo.t2s.Map\"\206\001\n\023VoiceClonin" +
+      "gRequest\022\024\n\014sample_audio\030\001 \001(\014\022\025\n\rtransc" +
+      "ription\030\002 \001(\t\022\024\n\014speaker_name\030\003 \001(\t\022\030\n\020s" +
+      "peaker_language\030\004 \001(\t\022\022\n\nmodel_name\030\005 \001(" +
+      "\t*X\n\003Pcm\022\n\n\006PCM_16\020\000\022\n\n\006PCM_24\020\001\022\n\n\006PCM_" +
+      "32\020\002\022\n\n\006PCM_S8\020\003\022\n\n\006PCM_U8\020\004\022\t\n\005FLOAT\020\005\022" +
+      "\n\n\006DOUBLE\020\006*M\n\013AudioFormat\022\007\n\003wav\020\000\022\010\n\004f" +
+      "lac\020\001\022\007\n\003caf\020\002\022\007\n\003mp3\020\003\022\007\n\003aac\020\004\022\007\n\003ogg\020" +
+      "\005\022\007\n\003wma\020\0062\261\r\n\013Text2Speech\022K\n\nSynthesize" +
+      "\022\035.ondewo.t2s.SynthesizeRequest\032\036.ondewo" +
+      ".t2s.SynthesizeResponse\022Z\n\017BatchSynthesi" +
+      "ze\022\".ondewo.t2s.BatchSynthesizeRequest\032#" +
+      ".ondewo.t2s.BatchSynthesizeResponse\022j\n\023S" +
+      "treamingSynthesize\022&.ondewo.t2s.Streamin" +
+      "gSynthesizeRequest\032\'.ondewo.t2s.Streamin" +
+      "gSynthesizeResponse(\0010\001\022T\n\rNormalizeText" +
+      "\022 .ondewo.t2s.NormalizeTextRequest\032!.ond" +
+      "ewo.t2s.NormalizeTextResponse\022J\n\016GetT2sP" +
+      "ipeline\022\031.ondewo.t2s.T2sPipelineId\032\035.ond" +
+      "ewo.t2s.Text2SpeechConfig\022M\n\021CreateT2sPi" +
+      "peline\022\035.ondewo.t2s.Text2SpeechConfig\032\031." +
+      "ondewo.t2s.T2sPipelineId\022F\n\021DeleteT2sPip" +
+      "eline\022\031.ondewo.t2s.T2sPipelineId\032\026.googl" +
+      "e.protobuf.Empty\022J\n\021UpdateT2sPipeline\022\035." +
+      "ondewo.t2s.Text2SpeechConfig\032\026.google.pr" +
+      "otobuf.Empty\022]\n\020ListT2sPipelines\022#.ondew" +
+      "o.t2s.ListT2sPipelinesRequest\032$.ondewo.t" +
+      "2s.ListT2sPipelinesResponse\022]\n\020ListT2sLa" +
+      "nguages\022#.ondewo.t2s.ListT2sLanguagesReq" +
+      "uest\032$.ondewo.t2s.ListT2sLanguagesRespon" +
+      "se\022W\n\016ListT2sDomains\022!.ondewo.t2s.ListT2" +
+      "sDomainsRequest\032\".ondewo.t2s.ListT2sDoma" +
+      "insResponse\022\204\001\n\035ListT2sNormalizationPipe" +
+      "lines\0220.ondewo.t2s.ListT2sNormalizationP" +
+      "ipelinesRequest\0321.ondewo.t2s.ListT2sNorm" +
+      "alizationPipelinesResponse\022O\n\016GetService" +
+      "Info\022\026.google.protobuf.Empty\032%.ondewo.t2" +
+      "s.T2SGetServiceInfoResponse\022R\n\023GetCustom" +
+      "Phonemizer\022\030.ondewo.t2s.PhonemizerId\032!.o" +
+      "ndewo.t2s.CustomPhonemizerProto\022]\n\026Creat" +
+      "eCustomPhonemizer\022).ondewo.t2s.CreateCus" +
+      "tomPhonemizerRequest\032\030.ondewo.t2s.Phonem" +
+      "izerId\022J\n\026DeleteCustomPhonemizer\022\030.ondew" +
+      "o.t2s.PhonemizerId\032\026.google.protobuf.Emp" +
+      "ty\022f\n\026UpdateCustomPhonemizer\022).ondewo.t2" +
+      "s.UpdateCustomPhonemizerRequest\032!.ondewo" +
+      ".t2s.CustomPhonemizerProto\022i\n\024ListCustom" +
+      "Phonemizer\022\'.ondewo.t2s.ListCustomPhonem" +
+      "izerRequest\032(.ondewo.t2s.ListCustomPhone" +
+      "mizerResponse\022G\n\014VoiceCloning\022\037.ondewo.t" +
+      "2s.VoiceCloningRequest\032\026.google.protobuf" +
+      ".Emptyb\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -70933,297 +72782,303 @@ public final class TextToSpeech extends com.google.protobuf.GeneratedFile {
     internal_static_ondewo_t2s_StreamingSynthesizeResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_t2s_StreamingSynthesizeResponse_descriptor,
-        new java.lang.String[] { "AudioUuid", "Audio", "GenerationTime", "AudioLength", "Text", "Config", "NormalizedText", "SampleRate", });
-    internal_static_ondewo_t2s_NormalizeTextRequest_descriptor =
+        new java.lang.String[] { "AudioUuid", "Audio", "GenerationTime", "AudioLength", "Text", "Config", "NormalizedText", "SampleRate", "TextStartChar", "TextEndChar", "WordTimings", });
+    internal_static_ondewo_t2s_WordTiming_descriptor =
       getDescriptor().getMessageType(11);
+    internal_static_ondewo_t2s_WordTiming_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_ondewo_t2s_WordTiming_descriptor,
+        new java.lang.String[] { "Word", "StartTimeInS", "EndTimeInS", "TextStartChar", "TextEndChar", });
+    internal_static_ondewo_t2s_NormalizeTextRequest_descriptor =
+      getDescriptor().getMessageType(12);
     internal_static_ondewo_t2s_NormalizeTextRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_t2s_NormalizeTextRequest_descriptor,
         new java.lang.String[] { "T2SPipelineId", "Text", });
     internal_static_ondewo_t2s_NormalizeTextResponse_descriptor =
-      getDescriptor().getMessageType(12);
+      getDescriptor().getMessageType(13);
     internal_static_ondewo_t2s_NormalizeTextResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_t2s_NormalizeTextResponse_descriptor,
         new java.lang.String[] { "NormalizedText", });
     internal_static_ondewo_t2s_T2SGetServiceInfoResponse_descriptor =
-      getDescriptor().getMessageType(13);
+      getDescriptor().getMessageType(14);
     internal_static_ondewo_t2s_T2SGetServiceInfoResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_t2s_T2SGetServiceInfoResponse_descriptor,
         new java.lang.String[] { "Version", });
     internal_static_ondewo_t2s_ListT2sPipelinesRequest_descriptor =
-      getDescriptor().getMessageType(14);
+      getDescriptor().getMessageType(15);
     internal_static_ondewo_t2s_ListT2sPipelinesRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_t2s_ListT2sPipelinesRequest_descriptor,
         new java.lang.String[] { "Languages", "SpeakerSexes", "PipelineOwners", "SpeakerNames", "Domains", });
     internal_static_ondewo_t2s_ListT2sPipelinesResponse_descriptor =
-      getDescriptor().getMessageType(15);
+      getDescriptor().getMessageType(16);
     internal_static_ondewo_t2s_ListT2sPipelinesResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_t2s_ListT2sPipelinesResponse_descriptor,
         new java.lang.String[] { "Pipelines", });
     internal_static_ondewo_t2s_ListT2sLanguagesRequest_descriptor =
-      getDescriptor().getMessageType(16);
+      getDescriptor().getMessageType(17);
     internal_static_ondewo_t2s_ListT2sLanguagesRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_t2s_ListT2sLanguagesRequest_descriptor,
         new java.lang.String[] { "SpeakerSexes", "PipelineOwners", "SpeakerNames", "Domains", });
     internal_static_ondewo_t2s_ListT2sLanguagesResponse_descriptor =
-      getDescriptor().getMessageType(17);
+      getDescriptor().getMessageType(18);
     internal_static_ondewo_t2s_ListT2sLanguagesResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_t2s_ListT2sLanguagesResponse_descriptor,
         new java.lang.String[] { "Languages", });
     internal_static_ondewo_t2s_ListT2sDomainsRequest_descriptor =
-      getDescriptor().getMessageType(18);
+      getDescriptor().getMessageType(19);
     internal_static_ondewo_t2s_ListT2sDomainsRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_t2s_ListT2sDomainsRequest_descriptor,
         new java.lang.String[] { "SpeakerSexes", "PipelineOwners", "SpeakerNames", "Languages", });
     internal_static_ondewo_t2s_ListT2sDomainsResponse_descriptor =
-      getDescriptor().getMessageType(19);
+      getDescriptor().getMessageType(20);
     internal_static_ondewo_t2s_ListT2sDomainsResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_t2s_ListT2sDomainsResponse_descriptor,
         new java.lang.String[] { "Domains", });
     internal_static_ondewo_t2s_ListT2sNormalizationPipelinesRequest_descriptor =
-      getDescriptor().getMessageType(20);
+      getDescriptor().getMessageType(21);
     internal_static_ondewo_t2s_ListT2sNormalizationPipelinesRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_t2s_ListT2sNormalizationPipelinesRequest_descriptor,
         new java.lang.String[] { "Language", });
     internal_static_ondewo_t2s_ListT2sNormalizationPipelinesResponse_descriptor =
-      getDescriptor().getMessageType(21);
+      getDescriptor().getMessageType(22);
     internal_static_ondewo_t2s_ListT2sNormalizationPipelinesResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_t2s_ListT2sNormalizationPipelinesResponse_descriptor,
         new java.lang.String[] { "T2SNormalizationPipelines", });
     internal_static_ondewo_t2s_T2sPipelineId_descriptor =
-      getDescriptor().getMessageType(22);
+      getDescriptor().getMessageType(23);
     internal_static_ondewo_t2s_T2sPipelineId_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_t2s_T2sPipelineId_descriptor,
         new java.lang.String[] { "Id", });
     internal_static_ondewo_t2s_Text2SpeechConfig_descriptor =
-      getDescriptor().getMessageType(23);
+      getDescriptor().getMessageType(24);
     internal_static_ondewo_t2s_Text2SpeechConfig_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_t2s_Text2SpeechConfig_descriptor,
         new java.lang.String[] { "Id", "Description", "Active", "Inference", "Normalization", "Postprocessing", });
     internal_static_ondewo_t2s_T2SDescription_descriptor =
-      getDescriptor().getMessageType(24);
+      getDescriptor().getMessageType(25);
     internal_static_ondewo_t2s_T2SDescription_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_t2s_T2SDescription_descriptor,
         new java.lang.String[] { "Language", "SpeakerSex", "PipelineOwner", "Comments", "SpeakerName", "Domain", });
     internal_static_ondewo_t2s_T2SInference_descriptor =
-      getDescriptor().getMessageType(25);
+      getDescriptor().getMessageType(26);
     internal_static_ondewo_t2s_T2SInference_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_t2s_T2SInference_descriptor,
         new java.lang.String[] { "Type", "CompositeInference", "SingleInference", "Caching", });
     internal_static_ondewo_t2s_CompositeInference_descriptor =
-      getDescriptor().getMessageType(26);
+      getDescriptor().getMessageType(27);
     internal_static_ondewo_t2s_CompositeInference_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_t2s_CompositeInference_descriptor,
         new java.lang.String[] { "Text2Mel", "Mel2Audio", });
     internal_static_ondewo_t2s_SingleInference_descriptor =
-      getDescriptor().getMessageType(27);
+      getDescriptor().getMessageType(28);
     internal_static_ondewo_t2s_SingleInference_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_t2s_SingleInference_descriptor,
         new java.lang.String[] { "Text2Audio", });
     internal_static_ondewo_t2s_Text2Mel_descriptor =
-      getDescriptor().getMessageType(28);
+      getDescriptor().getMessageType(29);
     internal_static_ondewo_t2s_Text2Mel_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_t2s_Text2Mel_descriptor,
         new java.lang.String[] { "Type", "GlowTts", "GlowTtsTriton", });
     internal_static_ondewo_t2s_Text2Audio_descriptor =
-      getDescriptor().getMessageType(29);
+      getDescriptor().getMessageType(30);
     internal_static_ondewo_t2s_Text2Audio_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_t2s_Text2Audio_descriptor,
         new java.lang.String[] { "Type", "Vits", "VitsTriton", "T2SCloudServiceElevenlabs", "T2SCloudServiceAmazon", "T2SCloudServiceGoogle", "T2SCloudServiceMicrosoft", "Qwen3TtsCustomVoice", "Qwen3TtsBase", });
     internal_static_ondewo_t2s_GlowTTS_descriptor =
-      getDescriptor().getMessageType(30);
+      getDescriptor().getMessageType(31);
     internal_static_ondewo_t2s_GlowTTS_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_t2s_GlowTTS_descriptor,
         new java.lang.String[] { "BatchSize", "UseGpu", "LengthScale", "NoiseScale", "Path", "Cleaners", "ParamConfigPath", });
     internal_static_ondewo_t2s_GlowTTSTriton_descriptor =
-      getDescriptor().getMessageType(31);
+      getDescriptor().getMessageType(32);
     internal_static_ondewo_t2s_GlowTTSTriton_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_t2s_GlowTTSTriton_descriptor,
         new java.lang.String[] { "BatchSize", "LengthScale", "NoiseScale", "Cleaners", "MaxTextLength", "ParamConfigPath", "TritonModelName", "TritonServerHost", "TritonServerPort", });
     internal_static_ondewo_t2s_Vits_descriptor =
-      getDescriptor().getMessageType(32);
+      getDescriptor().getMessageType(33);
     internal_static_ondewo_t2s_Vits_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_t2s_Vits_descriptor,
         new java.lang.String[] { "BatchSize", "UseGpu", "LengthScale", "NoiseScale", "Path", "Cleaners", "ParamConfigPath", });
     internal_static_ondewo_t2s_VitsTriton_descriptor =
-      getDescriptor().getMessageType(33);
+      getDescriptor().getMessageType(34);
     internal_static_ondewo_t2s_VitsTriton_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_t2s_VitsTriton_descriptor,
         new java.lang.String[] { "BatchSize", "LengthScale", "NoiseScale", "Cleaners", "MaxTextLength", "ParamConfigPath", "TritonModelName", "TritonServerHost", "TritonServerPort", });
     internal_static_ondewo_t2s_T2sCloudServiceElevenLabs_descriptor =
-      getDescriptor().getMessageType(34);
+      getDescriptor().getMessageType(35);
     internal_static_ondewo_t2s_T2sCloudServiceElevenLabs_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_t2s_T2sCloudServiceElevenLabs_descriptor,
         new java.lang.String[] { "LanguageCode", "ModelId", "VoiceId", "VoiceSettings", "ApplyTextNormalization", });
     internal_static_ondewo_t2s_VoiceSettings_descriptor =
-      getDescriptor().getMessageType(35);
+      getDescriptor().getMessageType(36);
     internal_static_ondewo_t2s_VoiceSettings_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_t2s_VoiceSettings_descriptor,
         new java.lang.String[] { "Stability", "SimilarityBoost", "Style", "UseSpeakerBoost", });
     internal_static_ondewo_t2s_T2sCloudServiceAmazon_descriptor =
-      getDescriptor().getMessageType(36);
+      getDescriptor().getMessageType(37);
     internal_static_ondewo_t2s_T2sCloudServiceAmazon_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_t2s_T2sCloudServiceAmazon_descriptor,
         new java.lang.String[] { "VoiceId", "ModelId", });
     internal_static_ondewo_t2s_T2sCloudServiceGoogle_descriptor =
-      getDescriptor().getMessageType(37);
+      getDescriptor().getMessageType(38);
     internal_static_ondewo_t2s_T2sCloudServiceGoogle_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_t2s_T2sCloudServiceGoogle_descriptor,
         new java.lang.String[] { "VoiceId", "SpeakingRate", "VolumeGainDb", "Pitch", "SpeakerLanguage", });
     internal_static_ondewo_t2s_T2sCloudServiceMicrosoft_descriptor =
-      getDescriptor().getMessageType(38);
+      getDescriptor().getMessageType(39);
     internal_static_ondewo_t2s_T2sCloudServiceMicrosoft_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_t2s_T2sCloudServiceMicrosoft_descriptor,
         new java.lang.String[] { "VoiceId", "UseDefaultSpeaker", });
     internal_static_ondewo_t2s_Qwen3TtsCustomVoice_descriptor =
-      getDescriptor().getMessageType(39);
+      getDescriptor().getMessageType(40);
     internal_static_ondewo_t2s_Qwen3TtsCustomVoice_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_t2s_Qwen3TtsCustomVoice_descriptor,
         new java.lang.String[] { "VoiceId", "ModelName", "Language", "Qwen3TtsServerHost", "Qwen3TtsServerPort", "Qwen3TtsServerHeader", });
     internal_static_ondewo_t2s_Qwen3TtsBase_descriptor =
-      getDescriptor().getMessageType(40);
+      getDescriptor().getMessageType(41);
     internal_static_ondewo_t2s_Qwen3TtsBase_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_t2s_Qwen3TtsBase_descriptor,
         new java.lang.String[] { "ModelName", "Language", "EmbeddingPath", "Qwen3TtsServerHost", "Qwen3TtsServerPort", "Qwen3TtsServerHeader", });
     internal_static_ondewo_t2s_Mel2Audio_descriptor =
-      getDescriptor().getMessageType(41);
+      getDescriptor().getMessageType(42);
     internal_static_ondewo_t2s_Mel2Audio_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_t2s_Mel2Audio_descriptor,
         new java.lang.String[] { "Type", "MbMelganTriton", "HifiGan", "HifiGanTriton", });
     internal_static_ondewo_t2s_HiFiGan_descriptor =
-      getDescriptor().getMessageType(42);
+      getDescriptor().getMessageType(43);
     internal_static_ondewo_t2s_HiFiGan_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_t2s_HiFiGan_descriptor,
         new java.lang.String[] { "UseGpu", "BatchSize", "ConfigPath", "ModelPath", });
     internal_static_ondewo_t2s_HiFiGanTriton_descriptor =
-      getDescriptor().getMessageType(43);
+      getDescriptor().getMessageType(44);
     internal_static_ondewo_t2s_HiFiGanTriton_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_t2s_HiFiGanTriton_descriptor,
         new java.lang.String[] { "ConfigPath", "TritonModelName", "TritonServerHost", "TritonServerPort", });
     internal_static_ondewo_t2s_MbMelganTriton_descriptor =
-      getDescriptor().getMessageType(44);
+      getDescriptor().getMessageType(45);
     internal_static_ondewo_t2s_MbMelganTriton_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_t2s_MbMelganTriton_descriptor,
         new java.lang.String[] { "ConfigPath", "StatsPath", "TritonModelName", "TritonServerHost", "TritonServerPort", });
     internal_static_ondewo_t2s_Caching_descriptor =
-      getDescriptor().getMessageType(45);
+      getDescriptor().getMessageType(46);
     internal_static_ondewo_t2s_Caching_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_t2s_Caching_descriptor,
         new java.lang.String[] { "Active", "MemoryCacheMaxSize", "SamplingRate", "LoadCache", "SaveCache", "CacheSaveDir", });
     internal_static_ondewo_t2s_T2SNormalization_descriptor =
-      getDescriptor().getMessageType(46);
+      getDescriptor().getMessageType(47);
     internal_static_ondewo_t2s_T2SNormalization_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_t2s_T2SNormalization_descriptor,
         new java.lang.String[] { "Language", "Pipeline", "CustomPhonemizerId", "CustomLengthScales", "ArpabetMapping", "NumericMapping", "CallsignsMapping", "PhonemeCorrectionMapping", });
     internal_static_ondewo_t2s_Postprocessing_descriptor =
-      getDescriptor().getMessageType(47);
+      getDescriptor().getMessageType(48);
     internal_static_ondewo_t2s_Postprocessing_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_t2s_Postprocessing_descriptor,
         new java.lang.String[] { "SilenceSecs", "Pipeline", "Logmmse", "Wiener", "Apodization", });
     internal_static_ondewo_t2s_Logmnse_descriptor =
-      getDescriptor().getMessageType(48);
+      getDescriptor().getMessageType(49);
     internal_static_ondewo_t2s_Logmnse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_t2s_Logmnse_descriptor,
         new java.lang.String[] { "InitialNoise", "WindowSize", "NoiseThreshold", });
     internal_static_ondewo_t2s_Wiener_descriptor =
-      getDescriptor().getMessageType(49);
+      getDescriptor().getMessageType(50);
     internal_static_ondewo_t2s_Wiener_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_t2s_Wiener_descriptor,
         new java.lang.String[] { "FrameLen", "LpcOrder", "Iterations", "Alpha", "Thresh", });
     internal_static_ondewo_t2s_Apodization_descriptor =
-      getDescriptor().getMessageType(50);
+      getDescriptor().getMessageType(51);
     internal_static_ondewo_t2s_Apodization_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_t2s_Apodization_descriptor,
         new java.lang.String[] { "ApodizationSecs", });
     internal_static_ondewo_t2s_T2SCustomLengthScales_descriptor =
-      getDescriptor().getMessageType(51);
+      getDescriptor().getMessageType(52);
     internal_static_ondewo_t2s_T2SCustomLengthScales_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_t2s_T2SCustomLengthScales_descriptor,
         new java.lang.String[] { "Text", "Email", "Url", "Phone", "Spell", "SpellWithNames", "CallsignLong", "CallsignShort", });
     internal_static_ondewo_t2s_PhonemizerId_descriptor =
-      getDescriptor().getMessageType(52);
+      getDescriptor().getMessageType(53);
     internal_static_ondewo_t2s_PhonemizerId_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_t2s_PhonemizerId_descriptor,
         new java.lang.String[] { "Id", });
     internal_static_ondewo_t2s_CustomPhonemizerProto_descriptor =
-      getDescriptor().getMessageType(53);
+      getDescriptor().getMessageType(54);
     internal_static_ondewo_t2s_CustomPhonemizerProto_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_t2s_CustomPhonemizerProto_descriptor,
         new java.lang.String[] { "Id", "Maps", });
     internal_static_ondewo_t2s_Map_descriptor =
-      getDescriptor().getMessageType(54);
+      getDescriptor().getMessageType(55);
     internal_static_ondewo_t2s_Map_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_t2s_Map_descriptor,
         new java.lang.String[] { "Word", "PhonemeGroups", });
     internal_static_ondewo_t2s_ListCustomPhonemizerResponse_descriptor =
-      getDescriptor().getMessageType(55);
+      getDescriptor().getMessageType(56);
     internal_static_ondewo_t2s_ListCustomPhonemizerResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_t2s_ListCustomPhonemizerResponse_descriptor,
         new java.lang.String[] { "Phonemizers", });
     internal_static_ondewo_t2s_ListCustomPhonemizerRequest_descriptor =
-      getDescriptor().getMessageType(56);
+      getDescriptor().getMessageType(57);
     internal_static_ondewo_t2s_ListCustomPhonemizerRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_t2s_ListCustomPhonemizerRequest_descriptor,
         new java.lang.String[] { "PipelineIds", });
     internal_static_ondewo_t2s_UpdateCustomPhonemizerRequest_descriptor =
-      getDescriptor().getMessageType(57);
+      getDescriptor().getMessageType(58);
     internal_static_ondewo_t2s_UpdateCustomPhonemizerRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_t2s_UpdateCustomPhonemizerRequest_descriptor,
         new java.lang.String[] { "Id", "UpdateMethod", "Maps", });
     internal_static_ondewo_t2s_CreateCustomPhonemizerRequest_descriptor =
-      getDescriptor().getMessageType(58);
+      getDescriptor().getMessageType(59);
     internal_static_ondewo_t2s_CreateCustomPhonemizerRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_t2s_CreateCustomPhonemizerRequest_descriptor,
         new java.lang.String[] { "Prefix", "Maps", });
     internal_static_ondewo_t2s_VoiceCloningRequest_descriptor =
-      getDescriptor().getMessageType(59);
+      getDescriptor().getMessageType(60);
     internal_static_ondewo_t2s_VoiceCloningRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_t2s_VoiceCloningRequest_descriptor,
